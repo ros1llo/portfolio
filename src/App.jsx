@@ -6,6 +6,7 @@ import About from "./components/About";
 import Divider from "./components/Divider";
 import Technologies from "./components/Technologies";
 import Projects from "./components/Projects";
+import Seggno from "./components/Seggno";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -32,12 +33,7 @@ function App() {
         <Technologies tech={data.tech} />
         <Divider />
         <Projects projects={data.projects} />
-        <Divider />
-
-        {/* Reservado: bloque Seggno */}
-        <section className="section" style={{ minHeight: "60vh" }}>
-        <p className="seccion-label">// 04 — seggno (próximamente)</p>
-        </section>
+        <Seggno seggno={data.seggno} />
 
         <Skills skills={data.skills} />
         <Contact contact={data.contact} social={data.social} />

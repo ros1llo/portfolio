@@ -1,4 +1,5 @@
 import SocialLinks from "./SocialLinks";
+import ProfileCard from "./ProfileCard";
 import "./Hero.css";
 
 function Hero({ hero, social }) {
@@ -33,7 +34,7 @@ function Hero({ hero, social }) {
       </div>
 
       <div className="hero-media">
-        <img src={hero.photo} alt={hero.photoAlt} fetchPriority="high" />
+        <ProfileCard name={`${hero.firstName} ${hero.lastName}`} card={hero.card} />
       </div>
     </section>
   );

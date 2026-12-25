@@ -4,7 +4,6 @@ import "./Projects.css";
 
 const META = [
   { key: "role", label: "Rol" },
-  { key: "timeline", label: "Duración" },
   { key: "year", label: "Año" },
   { key: "team", label: "Equipo" },
 ];
@@ -24,16 +23,19 @@ function Projects({ projects }) {
 
           return (
             <li key={project.id} className={rowClass} onMouseEnter={() => setActive(index)}>
-<a href={project.url} target="_blank" rel="noreferrer" className="project-link" onFocus={() => setActive(index)} onBlur={() => setActive(-1)}>                <div className="project-main">
+              <a href={project.url} target="_blank" rel="noreferrer" className="project-link" onFocus={() => setActive(index)} onBlur={() => setActive(-1)}>
+                <div className="project-main">
                   <div className="project-head">
                     <SplitText as="h3" text={project.name} active={isActive} className="project-title" />
                     <span className="project-cta">
-                      <SplitText text="Ver proyecto →" active={isActive} />
+                      <SplitText text={project.cta ?? "Ver proyecto →"} active={isActive} />
                     </span>
                   </div>
 
+                  <p className="project-description">{project.description}</p>
+
                   <dl className="project-meta">
-                    {META.map(({ key, label }) => (
+                    {META.filter(({ key }) => project[key]).map(({ key, label }) => (
                       <div key={key}>
                         <dt>{label}</dt>
                         <dd>

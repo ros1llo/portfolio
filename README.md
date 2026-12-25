@@ -1,16 +1,33 @@
-# React + Vite
+# Portfolio de Álvaro Rosillo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personal hecho con React y Vite. Tema claro y oscuro, animaciones ligadas al scroll y formulario de contacto.
 
-Currently, two official plugins are available:
+## Arrancarlo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+El formulario usa [Web3Forms](https://web3forms.com). Para que funcione en local, crea un archivo `.env.local` en la raíz:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+VITE_WEB3FORMS_KEY=tu-clave
+```
 
-## Expanding the ESLint configuration
+En Vercel, la misma variable va en **Settings → Environment Variables**.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Dónde está cada cosa
+
+- `src/data/portfolio.json`: todos los textos, proyectos y enlaces.
+- `src/components/`: un componente y su CSS por sección.
+- `src/hooks/`: tema, scroll suave (Lenis) y progreso de scroll.
+- `public/projects/` y `public/skills/`: capturas e imágenes.
+
+## Añadir un proyecto
+
+Añade un objeto a `projects.items` en `portfolio.json` y su captura (960 × 640, `.webp`) en `public/projects/`. El orden del array es el orden en la web.
+
+## Créditos
+
+La tarjeta del inicio está basada en el ProfileCard de [React Bits](https://reactbits.dev).

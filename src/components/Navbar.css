@@ -13,10 +13,17 @@
 }
 
 /* Al bajar un poco: fondo semitransparente con desenfoque */
-.navbar--solid {
+.navbar--solid { border-bottom-color: var(--borde); }
+
+/* El desenfoque va en un pseudo-elemento: si estuviera en .navbar, el menú
+   móvil (position: fixed) quedaría encerrado en los 72px de la barra */
+.navbar--solid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: color-mix(in srgb, var(--fondo) 85%, transparent);
   backdrop-filter: blur(20px);
-  border-bottom-color: var(--borde);
 }
 
 /* Escondido: se desplaza hacia arriba su propia altura */
@@ -112,10 +119,10 @@
     gap: 2rem;
     background: var(--fondo);
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
   }
 
-  .navbar-links.is-open { opacity: 1; pointer-events: auto; }
+  .navbar-links.is-open { opacity: 1; visibility: visible; }
   .navbar-links a { font-size: 1.2rem; }
 }

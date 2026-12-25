@@ -92,31 +92,12 @@
   margin-bottom: 2.5rem;
 }
 
-/* ===== FOTO ===== */
+/* ===== TARJETA (ver ProfileCard) ===== */
 .hero-media {
   position: relative;
   justify-self: end;
   width: 100%;
-  max-width: 440px;
-}
-
-.hero-media img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 4px;
-}
-
-/* Marco decorativo desplazado detrás de la foto */
-.hero-media::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--acento-texto);
-  border-radius: 4px;
-  transform: translate(16px, 16px);
-  z-index: -1;
+  max-width: 400px;
 }
 
 /* ===== REDES EN RECUADROS ===== */

@@ -41,7 +41,9 @@
   transition: opacity 0.4s ease, border-color 0.4s ease;
 }
 
-/* ===== DATOS (rol, duración, año, equipo) ===== */
+.project-description { color: var(--texto-suave); max-width: 560px; }
+
+/* ===== DATOS (rol, año, equipo) ===== */
 .project-meta {
   display: grid;
   grid-template-columns: repeat(2, auto);
@@ -124,7 +126,7 @@
     transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .project-row.is-active { height: 270px; }
+  .project-row.is-active { height: 280px; }
 
   .project-link {
     position: relative;
@@ -157,8 +159,9 @@
 
   .project-cover img { width: 330px; aspect-ratio: 3 / 2; }
 
-  /* Portada y datos: ocultos en filas cerradas */
+  /* Portada, descripción y datos: ocultos en filas cerradas */
   .project-cover,
+  .project-description,
   .project-meta {
     opacity: 0;
     transform: translateY(12px);
@@ -166,6 +169,7 @@
   }
 
   .is-active .project-cover,
+  .is-active .project-description,
   .is-active .project-meta {
     opacity: 1;
     transform: none;
@@ -180,5 +184,6 @@
 @media (prefers-reduced-motion: reduce) {
   .project-row,
   .project-cover,
+  .project-description,
   .project-meta { transition: none; }
 }
