@@ -149,21 +149,6 @@
         "year": "2026"
       },
       {
-        "id": "la-orda",
-        "name": "La Orda",
-        "category": "Tienda · Demo",
-        "description": "Propuesta de web para una tienda de Valencia, con catálogo de productos, galería y ubicación.",
-        "stack": [
-          "React",
-          "CSS",
-          "JavaScript"
-        ],
-        "url": "https://la-orda-demo2801.vercel.app/",
-        "image": "/projects/la-orda.webp",
-        "role": "Diseño y desarrollo",
-        "year": "2026"
-      },
-      {
         "id": "fisiovida",
         "name": "FisioVida",
         "category": "Clínica · Demo",
