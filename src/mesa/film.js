@@ -1,13 +1,12 @@
 // El vídeo del escritorio, guardado fotograma a fotograma para moverlo con el scroll.
-// En public/mesa/escritorio/: ancho/ (16:9) y alto/ (9:16). Los "delante" son el portátil
-// y los cascos recortados, para que el nombre pase por detrás de ellos.
+// En public/mesa/escritorio/: ancho/ (16:9) y alto/ (9:16).
 const KEPT = 14; // fotogramas abiertos a la vez: cada uno ocupa unos 8 MB de memoria
 const LANES = 6;
 
 // En el móvil va uno de cada dos fotogramas: la mitad de datos
 const shapes = {
-  wide: { folder: "ancho", frames: 121, frontFrames: 32 },
-  tall: { folder: "alto", frames: 61, frontFrames: 16 },
+  wide: { folder: "ancho", frames: 121 },
+  tall: { folder: "alto", frames: 61 },
 };
 
 const pad = (number) => String(number).padStart(3, "0");
@@ -22,9 +21,9 @@ function loadOrder(frames) {
 }
 
 function createFilm({ shape, still, onReady, onError }) {
-  const { folder, frames, frontFrames } = shapes[shape];
+  const { folder, frames } = shapes[shape];
   const clampFrame = (number) => Math.min(frames - 1, Math.max(0, number));
-  const files = new Map(); // descargados: { image, front }
+  const files = new Map(); // descargados
   const open = new Map(); // descomprimidos y listos para dibujar
   const opening = new Set();
   let wanted = 0;
@@ -33,18 +32,16 @@ function createFilm({ shape, still, onReady, onError }) {
   async function openFrame(frame) {
     if (open.has(frame) || opening.has(frame) || !files.has(frame)) return;
     opening.add(frame);
-    const { image, front } = files.get(frame);
-    const [imageBitmap, frontBitmap] = await Promise.all([createImageBitmap(image), front && createImageBitmap(front)]);
+    const image = await createImageBitmap(files.get(frame));
     opening.delete(frame);
     if (closed) return;
-    open.set(frame, { image: imageBitmap, front: frontBitmap });
+    open.set(frame, image);
     trim();
     onReady();
   }
 
   function closeFrame(frame) {
-    open.get(frame).image.close();
-    open.get(frame).front?.close();
+    open.get(frame).close();
     open.delete(frame);
   }
 
@@ -55,15 +52,10 @@ function createFilm({ shape, still, onReady, onError }) {
     farthest.slice(0, open.size - KEPT).forEach(closeFrame);
   }
 
-  async function read(file) {
-    const response = await fetch(`/mesa/escritorio/${folder}/${file}.webp`);
-    if (!response.ok) throw new Error(`No se ha podido cargar ${file}`);
-    return response.blob();
-  }
-
   async function download(frame) {
-    const [image, front] = await Promise.all([read(pad(frame)), frame < frontFrames ? read(`delante-${pad(frame)}`) : null]);
-    files.set(frame, { image, front });
+    const response = await fetch(`/mesa/escritorio/${folder}/${pad(frame)}.webp`);
+    if (!response.ok) throw new Error(`No se ha podido cargar el fotograma ${frame}`);
+    files.set(frame, await response.blob());
   }
 
   async function start() {
@@ -74,14 +66,14 @@ function createFilm({ shape, still, onReady, onError }) {
       if (!closed) onError();
       return;
     }
-    if (still) return;
-    const queue = loadOrder(frames).slice(1);
+    // Quieto solo hacen falta el principio y el final
+    const queue = still ? [frames - 1] : loadOrder(frames).slice(1);
     const lane = async () => {
       while (queue.length > 0 && !closed) {
         const frame = queue.shift();
         // Si uno falla no pasa nada: se enseña el de al lado
         await download(frame).catch(() => {});
-        if (Math.abs(frame - wanted) < 9) openFrame(frame);
+        if (Math.abs(frame - wanted) < 9 || still) openFrame(frame);
       }
     };
     for (let i = 0; i < LANES; i++) lane();
@@ -99,7 +91,7 @@ function createFilm({ shape, still, onReady, onError }) {
     for (const frame of open.keys()) {
       if (best === null || Math.abs(frame - target) < Math.abs(best - target)) best = frame;
     }
-    return best === null ? null : open.get(best);
+    return best === null ? null : { number: best, image: open.get(best) };
   }
 
   function close() {
@@ -108,7 +100,7 @@ function createFilm({ shape, still, onReady, onError }) {
   }
 
   start();
-  return { get, close };
+  return { frames, get, close };
 }
 
 export default createFilm;

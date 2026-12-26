@@ -29,14 +29,17 @@
 .table:is([data-stage="loose"], [data-stage="order"]) .table-text { opacity: 0; transform: translateY(1.75rem); pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease; }
 
 /* ===== INICIO ===== */
-/* El nombre está en la pared, detrás del portátil, y se va por arriba cuando sube la cámara */
-.hero-name { font-size: min(14.6vw, calc((var(--pantalla-y, 29svh) - 2.8rem) * 1.12)); font-weight: 780; font-stretch: 84%; letter-spacing: -0.035em; line-height: 0.86; padding-top: calc(var(--pantalla-y, 29svh) - 0.77em); display: flex; justify-content: center; gap: 0.2em; transition: none; transform: translateY(calc(var(--sube, 0) * -250svh)); }
-/* La presentación, escrita en la pantalla del portátil */
-.hero-foot { position: absolute; left: var(--pantalla-x); top: var(--pantalla-y); width: var(--pantalla-w); height: var(--pantalla-h); display: flex; flex-direction: column; align-items: start; justify-content: space-between; padding: calc(var(--pantalla-w) * 0.045); color: #fff; font-size: calc(var(--pantalla-w) * 0.058); transition: opacity 0.4s ease, visibility 0s; }
-.hero-foot .button { background: #fff; color: var(--tinta); font-size: 0.95em; min-height: 2.75em; padding: 0.5em 1.1em; border-radius: 0.5em; }
-.hero-intro { font-weight: 520; line-height: 1.32; }
-.table-inicio:not([data-stage="loose"]) .hero-foot { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
-.about-frame { position: absolute; right: var(--margen); top: 50%; width: min(59vw, 122svh); aspect-ratio: 3 / 2; transform: translateY(-50%); pointer-events: none; }
+/* El texto del monitor: mide 1000 x 500 y desk.js lo deforma para pegarlo a la pantalla */
+.hero-screen { position: absolute; left: 0; top: 0; width: 1000px; height: 500px; transform-origin: 0 0; display: grid; grid-template-columns: 1fr auto; align-content: space-between; align-items: end; padding: 52px 56px 48px; color: #fff; }
+.hero-name { grid-column: 1 / -1; font-size: 188px; font-weight: 780; font-stretch: 84%; letter-spacing: -0.035em; line-height: 0.84; margin-left: -8px; }
+.hero-name span { display: block; }
+.hero-intro { max-width: 470px; font-size: 25px; font-weight: 520; line-height: 1.32; }
+.hero-screen .button { background: #fff; color: var(--tinta); font-size: 25px; min-height: 66px; padding: 14px 28px; }
+
+/* El hueco donde acaba el escritorio, con la foto que cae encima */
+.about-frame { position: absolute; right: var(--margen); top: 50%; width: min(59vw, 122svh); aspect-ratio: 16 / 9; transform: translateY(-50%); pointer-events: none; border-radius: 14px; }
+.about-frame img { position: absolute; right: 27%; bottom: -9%; width: 17%; height: auto; rotate: -7deg; filter: drop-shadow(3px 12px 10px rgb(0 0 0 / 0.4)); transition: opacity 0.25s ease, transform 0.8s var(--curva); }
+.table-inicio:not([data-stage="web"]) .about-frame img { opacity: 0; transform: translateY(-2rem) scale(1.7) rotate(14deg); }
 .about { top: 50%; width: min(31vw, 27rem); translate: 0 -50%; }
 .about-title { font-size: clamp(1.7rem, 2.7vw, 2.9rem); font-weight: 680; font-stretch: 92%; line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
 
@@ -79,8 +82,6 @@
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
-  .hero-intro { display: none; }
-  .hero-foot { justify-content: center; font-size: 0.85rem; }
   .about, .project-info { font-size: 0.8rem; line-height: 1.3; }
   .about-frame, .project-frame { width: min(58vw, 105svh); }
   .project-info .button { margin-top: 0.4em; min-height: 2.75rem; }
@@ -97,8 +98,27 @@
   .about-title { font-size: 1.25rem; }
 }
 
-/* En vertical el portátil es pequeño: la presentación va en la pared */
+/* En vertical el monitor es pequeño: el nombre sube a la pared */
 @media (max-aspect-ratio: 4/5) {
-  .hero-name { font-size: min(24vw, 12svh); padding: 3.6rem var(--margen) 0; flex-direction: column; justify-content: start; gap: 0; }
-  .hero-foot { left: var(--margen); right: var(--margen); top: calc(4.1rem + min(24vw, 12svh) * 1.72); bottom: 1.25rem; width: auto; height: auto; padding: 0; font-size: 0.97rem; }
+  .hero-screen { padding: 0 48px 46px; align-content: end; grid-template-columns: 1fr; row-gap: 34px; }
+  .hero-name { position: absolute; left: 0; bottom: calc(100% + 48px); font-size: 310px; margin: 0; }
+  .hero-intro { max-width: none; font-size: 50px; line-height: 1.26; }
+  .hero-screen .button { justify-self: start; font-size: 46px; min-height: 134px; padding: 20px 48px; border-radius: 24px; }
+  .about-frame { aspect-ratio: auto; height: min(46svh, 100svh - 31rem); }
 }
+
+@media (max-aspect-ratio: 4/5) and (max-height: 720px) {
+  .about-frame { height: calc(100svh - 26.5rem); }
+}
+
+/* Móvil tumbado: el monitor sale pequeño y su letra tiene que crecer */
+@media (max-height: 520px) and (min-aspect-ratio: 4/5) {
+  .hero-name { font-size: 158px; }
+  .hero-intro { font-size: 36px; max-width: 500px; line-height: 1.2; }
+  .hero-screen .button { font-size: 34px; min-height: 104px; padding: 16px 30px; }
+}
+
+/* Sin imágenes no hay monitor: la presentación queda bajo el menú */
+.table-inicio[data-plain] .hero-screen { top: 6rem; max-width: 100%; height: auto; padding: 0 var(--margen); row-gap: 1.5rem; }
+.table-inicio[data-plain] .hero-name { position: static; font-size: clamp(4.5rem, 13vw, 11.75rem); }
+.table-inicio[data-plain] .hero-screen :is(.hero-intro, .button) { font-size: 1.15rem; min-height: 3rem; padding-block: 0.6rem; }

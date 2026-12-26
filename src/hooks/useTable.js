@@ -5,13 +5,11 @@ import createTable from "../mesa/table";
 function useTable(id, screen) {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
-  const filmRef = useRef(null); // solo lo usa el inicio
   const frameRef = useRef(null);
   const [stage, setStage] = useState("loose");
 
   useEffect(() => createTable({
     canvas: canvasRef.current,
-    filmCanvas: filmRef.current,
     section: sectionRef.current,
     frame: frameRef.current,
     id,
@@ -30,7 +28,7 @@ function useTable(id, screen) {
     });
   };
 
-  return { sectionRef, canvasRef, filmRef, frameRef, stage, reveal };
+  return { sectionRef, canvasRef, frameRef, stage, reveal };
 }
 
 export default useTable;

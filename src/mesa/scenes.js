@@ -4,42 +4,6 @@
 const spread = (from, to, random) => from + (to - from) * random();
 
 const scenes = {
-  // El inicio no empieza revuelto: es el vídeo del escritorio, y al verse desde arriba
-  // lo sustituyen los objetos. Aquí está dónde deja el vídeo cada uno: x, y y ancho,
-  // con el fotograma a 2400 de ancho.
-  inicio: {
-    film: {
-      wide: {
-        portatil: [334, 120, 552],
-        cascos: [1244, 176, 358],
-        libreta: [1690, 205, 307],
-        raton: [997, 318, 124],
-        lapiz: [384, 753, 425],
-        cafe: [955, 640, 255],
-        llaves: [1784, 682, 165],
-        movil: [1375, 646, 152],
-        cable: [360, 901, 218],
-        regla: [671, 1001, 507],
-        marca: [1293, 965, 131],
-        zapatilla: [1529, 945, 524],
-      },
-      tall: {
-        portatil: [313, 128, 1204],
-        cascos: [409, 1294, 750],
-        libreta: [1342, 1336, 648],
-        raton: [1730, 571, 272],
-        lapiz: [618, 2911, 1058],
-        cafe: [359, 2233, 554],
-        llaves: [1696, 2325, 356],
-        movil: [1142, 2236, 302],
-        cable: [325, 3073, 468],
-        regla: [340, 3780, 1147],
-        marca: [1692, 3690, 306],
-        zapatilla: [991, 3100, 1142],
-      },
-    },
-  },
-
   monalisa: {
     seed: 7,
     place(id, random, narrow) {
