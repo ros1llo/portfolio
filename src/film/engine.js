@@ -50,8 +50,17 @@ export function createEngine(canvas, { name, projects, services, onStep, getThem
   let house = getTheme() === "light" ? 1 : 0;
   let intro = reduced ? 1 : 0;
   let sent = false;
-  let quality = isSmall ? 0.62 : 0.8;
+  // Con pantallas muy densas no hace falta dibujar todos los píxeles; con las normales, sí
+  const full = window.devicePixelRatio > 1.4 ? 0.8 : 1;
+  let quality = full;
   let slowFrames = 0;
+  // Equipo lento: menos resolución mientras algo se mueve y toda en cuanto se para
+  let slow = renderer?.isSoftware ?? false;
+  let lastState = "";
+  let changedAt = 0;
+  let isSharp = false;
+  let painted = [9, 9]; // fuera de rango: aún no se ha pintado
+  if (slow) quality = full * 0.6;
   let seen = false;
   const pointer = [0, 0];
   const mouse = [0, 0];
@@ -60,6 +69,7 @@ export function createEngine(canvas, { name, projects, services, onStep, getThem
   const measure = () => {
     scenes = readTimeline();
     lastHeight = root.scrollHeight;
+    lastState = "";
     renderer?.resize(quality);
   };
 
@@ -154,18 +164,17 @@ export function createEngine(canvas, { name, projects, services, onStep, getThem
 
     if (!renderer || !cover) return;
 
-    // Si el equipo no llega, se baja la resolución antes que la fluidez
     slowFrames = elapsed > 24 && elapsed < 200 ? slowFrames + 1 : Math.max(0, slowFrames - 0.5);
-    if (slowFrames > 30 && quality > 0.4) {
+    if (slowFrames > 30 && quality > full * 0.55) {
       quality *= 0.8;
       slowFrames = 0;
-      renderer.resize(quality);
+      slow = true;
     }
 
     const follow = 1 - Math.exp(-delta * 3.5);
     const seconds = now / 1000;
     if (!reduced) {
-      const idle = [Math.sin(seconds * 0.5) * 0.7, Math.sin(seconds * 0.37) * 0.3];
+      const idle = slow ? [0, 0] : [Math.sin(seconds * 0.5) * 0.7, Math.sin(seconds * 0.37) * 0.3];
       pointer.forEach((value, i) => { pointer[i] = value + ((seen ? mouse[i] : idle[i]) - value) * follow; });
     }
     house += ((getTheme() === "light" ? 1 : 0) - house) * (reduced ? 1 : 1 - Math.exp(-delta * 4));
@@ -176,13 +185,32 @@ export function createEngine(canvas, { name, projects, services, onStep, getThem
     const shot = next ? blend(from, cameraOf(next, scroll), travel) : from;
     if (shot.content === "servicios") shot.scroll = 1;
     const id = shot.content === "pixeles" ? "portada" : shot.content === "servicios" ? "seggno" : shot.content;
-    if (id === "portada") cover.paint([pointer[0] * 0.42, pointer[1] * 0.22], [pointer[0] * 1.3 + 0.25, pointer[1] * 0.8 - 0.35, 0.6]);
     const content = contents[id];
 
     // Al abrir la web, la placa se enciende
     const warm = smooth(intro);
-    const flicker = intro < 0.5 && !reduced ? 0.75 + 0.25 * Math.sin(intro * 90) : 1;
+    const flicker = intro < 0.5 && !reduced && !slow ? 0.75 + 0.25 * Math.sin(intro * 90) : 1;
     const steady = shot.macro ? 0.12 : 1;
+
+    if (slow) {
+      const state = [scroll, ...pointer, house, intro, ...active, Object.keys(contents).length, Boolean(layers), sent, window.innerWidth]
+        .map((value) => Math.round(value * 250)).join();
+      if (state !== lastState) {
+        lastState = state;
+        changedAt = now;
+        isSharp = false;
+      }
+      if (isSharp) return; // nada ha cambiado: se queda la imagen nítida
+      isSharp = now - changedAt > 160;
+    }
+    renderer.resize(slow && isSharp ? full : quality);
+
+    // Girar la cara cuesta: solo si el ratón se ha movido y, en equipos lentos, al pararse
+    const turned = Math.abs(pointer[0] - painted[0]) + Math.abs(pointer[1] - painted[1]) > 0.003;
+    if (id === "portada" && turned && (!slow || isSharp || painted[0] > 1)) {
+      painted = [...pointer];
+      cover.paint([pointer[0] * 0.42, pointer[1] * 0.22], [pointer[0] * 1.3 + 0.25, pointer[1] * 0.8 - 0.35, 0.6]);
+    }
 
     renderer.draw({
       ...shot,
@@ -196,7 +224,8 @@ export function createEngine(canvas, { name, projects, services, onStep, getThem
       lamp: [pointer[0] + (1 - warm) * -2, pointer[1]],
       power: (id === "contacto" || id === "gracias" ? 0.85 : 1.55) * (content ? 1 : 0) * warm * flicker,
       house,
-      time: reduced ? 0 : seconds,
+      quick: slow && !isSharp,
+      time: reduced || slow ? 0 : seconds,
     });
   };
 

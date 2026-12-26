@@ -40,4 +40,4 @@ En Vercel, la misma variable va en **Settings → Environment Variables**.
 
 ## Accesibilidad
 
-Con "reducir movimiento" activado la cámara cambia de plano por corte. Sin WebGL se ven las fotos normales. Si el equipo no llega a 40 fotogramas por segundo, baja sola la resolución de la escena.
+Con "reducir movimiento" activado la cámara cambia de plano por corte. Sin WebGL se ven las fotos normales. En equipos lentos la escena baja de resolución mientras se mueve y vuelve a toda en cuanto se para.

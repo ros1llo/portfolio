@@ -21,6 +21,7 @@ uniform float uExplode;        // 0 = una placa, 1 = cuatro capas separadas
 uniform vec4 uActive;          // brillo de cada capa
 uniform float uPower;          // brillo de la imagen
 uniform float uWindow, uScroll; // parte visible de la captura y cuánto se ha bajado
+uniform bool uQuick;           // equipo lento y en movimiento: sin suavizar los cantos
 uniform float uMacro;          // 1 = se ven los píxeles
 uniform sampler2D uContent;
 uniform sampler2DArray uLayers;
@@ -80,7 +81,8 @@ vec3 pixels(vec2 uv, vec2 inner, float blur) {
   vec3 sum = vec3(0.0);
   float radius = 0.13 + blur;
   float gain = 1.0 / (1.0 + blur * blur * 26.0);
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+  int near = uQuick ? 0 : 1;
+  for (int y = -near; y <= near; y++) for (int x = -near; x <= near; x++) {
     vec2 cell = floor(p) + vec2(x, y);
     vec3 value = image((cell + 0.5) / cells, 0.0);
     for (int c = 0; c < 3; c++) {
@@ -209,6 +211,16 @@ void main() {
   vec3 origin = target - forward * uDistance;
   vec3 direction = normalize(forward + vec3(offset.x, 0.0, 0.0) - up * offset.y);
 
+  onEdge = false;
+  vec4 object = traceAll(origin, direction, 0.0);
+  if (onEdge && !uQuick) {
+    for (int i = 0; i < 4; i++) {
+      vec2 nudge = vec2(i == 0 || i == 3 ? 0.375 : -0.375, i < 2 ? 0.125 : -0.375) + vec2(0.0, i == 0 ? 0.25 : 0.0);
+      object += min(traceAll(origin, normalize(direction + (vec3(nudge.x, 0.0, 0.0) - up * nudge.y) / uFocal), 0.0), 3.0);
+    }
+    object /= 5.0;
+  }
+
   // Fondo: ciclorama con una luz suave detrás de la placa
   float spot = exp(-dot(offset * vec2(0.9, 1.3), offset * vec2(0.9, 1.3)) * 5.0);
   vec3 wall = mix(vec3(0.0009, 0.0009, 0.0011) + vec3(0.0085, 0.008, 0.0082) * spot, vec3(0.5, 0.49, 0.475) + 0.16 * spot, uHouse);
@@ -216,7 +228,7 @@ void main() {
 
   // Mesa pulida: refleja la placa algo borrosa y pierde nitidez con la distancia
   float table = -uSize.y - 0.05;
-  if (direction.y < -0.0005 && origin.y > table) {
+  if (object.a < 0.999 && direction.y < -0.0005 && origin.y > table) {
     float t = (table - origin.y) / direction.y;
     vec3 p = origin + direction * t;
     vec3 bounce = vec3(direction.x, -direction.y, direction.z);
@@ -234,15 +246,6 @@ void main() {
   }
 
   result += halo(origin, direction);
-  onEdge = false;
-  vec4 object = traceAll(origin, direction, 0.0);
-  if (onEdge) {
-    for (int i = 0; i < 4; i++) {
-      vec2 nudge = vec2(i == 0 || i == 3 ? 0.375 : -0.375, i < 2 ? 0.125 : -0.375) + vec2(0.0, i == 0 ? 0.25 : 0.0);
-      object += min(traceAll(origin, normalize(direction + (vec3(nudge.x, 0.0, 0.0) - up * nudge.y) / uFocal), 0.0), 3.0);
-    }
-    object /= 5.0;
-  }
   result = result * (1.0 - object.a) + object.rgb;
 
   vec2 lens = pixel / uResolution - 0.5;

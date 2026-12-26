@@ -63,7 +63,13 @@ export function createRenderer(canvas) {
   let height = 1;
   let scale = 1;
 
+  // Sin tarjeta gráfica el navegador dibuja con el procesador, mucho más despacio
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const device = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "";
+  const isSoftware = /swiftshader|llvmpipe|basic render|software/i.test(device);
+
   return {
+    isSoftware,
     upload,
 
     uploadLayers(canvases) {
@@ -127,8 +133,9 @@ export function createRenderer(canvas) {
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       scale = Math.min(window.devicePixelRatio || 1, 1.75) * quality;
-      canvas.width = Math.round(width * scale);
-      canvas.height = Math.round(height * scale);
+      const size = [Math.round(width * scale), Math.round(height * scale)];
+      if (canvas.width === size[0] && canvas.height === size[1]) return;
+      [canvas.width, canvas.height] = size;
     },
 
     draw(shot) {
@@ -142,6 +149,7 @@ export function createRenderer(canvas) {
       gl.uniform3f(film.at("uTarget"), ...shot.target);
       gl.uniform2f(film.at("uSize"), ...shot.size);
       gl.uniform2f(film.at("uLamp"), ...shot.lamp);
+      gl.uniform1i(film.at("uQuick"), shot.quick ? 1 : 0);
       gl.uniform4f(film.at("uActive"), ...shot.active);
       for (const name of ["Distance", "Elevation", "Yaw", "Time", "House", "Explode", "Power", "Window", "Scroll", "Macro"]) {
         gl.uniform1f(film.at(`u${name}`), shot[name.toLowerCase()]);
