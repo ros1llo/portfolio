@@ -2,7 +2,7 @@ import { useState } from "react";
 import data from "./data/portfolio.json";
 import useTheme from "./hooks/useTheme";
 import useLenis from "./hooks/useLenis";
-import useDots from "./hooks/useDots";
+import useFilm from "./hooks/useFilm";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -12,7 +12,7 @@ import Contact from "./components/Contact";
 
 function App() {
   const { theme, toggleTheme } = useTheme();
-  const { canvasRef, engineRef, step } = useDots(theme);
+  const { canvasRef, engineRef, step } = useFilm(data, theme);
   const [sent, setSent] = useState(false);
   const lenisRef = useLenis();
 
@@ -24,19 +24,19 @@ function App() {
 
   const handleSent = (value) => {
     setSent(value);
-    engineRef.current.setThanks(value);
+    engineRef.current.setSent(value);
   };
 
   return (
     <>
       <a href="#proyectos" className="skip-link">Saltar a los proyectos</a>
-      <div ref={canvasRef} className="dots" aria-hidden="true"></div>
+      <div ref={canvasRef} className="film" aria-hidden="true"></div>
 
       <Navbar name={data.name} links={data.nav} theme={theme} onToggleTheme={toggleTheme} />
 
       <main>
         <Hero name={data.name} hero={data.hero} />
-        <About about={data.about} reading={step.scene === "pantalla" && step.index === 1} />
+        <About about={data.about} reading={step.scene === "pixeles" && step.index === 1} />
 
         <div id="proyectos">
           {data.projects.map((project) => (

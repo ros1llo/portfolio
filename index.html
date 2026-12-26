@@ -20,14 +20,14 @@
     <script>
   (function () {
     try {
-      var tema = localStorage.getItem("theme");
-      document.documentElement.dataset.theme = tema === "dark" ? "dark" : "light";
+      var luces = localStorage.getItem("luces");
+      document.documentElement.dataset.theme = luces === "encendidas" ? "light" : "dark";
     } catch (e) {
-      document.documentElement.dataset.theme = "light";
+      document.documentElement.dataset.theme = "dark";
     }
   })();
 </script>
-    <meta name="theme-color" content="#c8ff00" />
+    <meta name="theme-color" content="#0b0b0c" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/retrato.webp" as="image" />
   </head>

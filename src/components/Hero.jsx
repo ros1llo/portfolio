@@ -1,24 +1,16 @@
-import StretchName from "./StretchName";
-
 function Hero({ name, hero }) {
   return (
-    <section id="inicio" className="scene hero" data-scene="retrato" data-figures="retrato">
+    <section id="inicio" className="scene hero" data-scene="portada">
       <div className="scene-view">
-        <div className="hero-portrait" data-dots>
-          <noscript><img src={hero.photo} alt={hero.photoAlt} /></noscript>
+        <h1 className="hero-name">{name.join(" ")}</h1>
+        <div className="stage hero-stage" data-stage>
+          <img src={hero.photo} alt="" width="326" height="398" />
         </div>
 
-        <div className="hero-side">
+        <div className="hero-foot">
           <p className="hero-intro">{hero.intro}</p>
           <a href="#contacto" className="button">{hero.status}</a>
         </div>
-
-        <p className="hero-hint" aria-hidden="true">
-          <span className="only-mouse">{hero.hintMouse}</span>
-          <span className="only-touch">{hero.hintTouch}</span>
-        </p>
-
-        <StretchName words={name} />
       </div>
     </section>
   );

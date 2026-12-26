@@ -37,10 +37,7 @@
   "hero": {
     "intro": "Desarrollador web en Valencia. Hago webs para negocios locales con mi agencia, Seggno.",
     "status": "Disponible para prácticas",
-    "hintMouse": "Pásame el ratón por la cara",
-    "hintTouch": "Tócame la cara",
-    "photo": "/retrato.webp",
-    "photoAlt": "Retrato de Álvaro Rosillo hecho con puntos"
+    "photo": "/retrato.webp"
   },
   "about": {
     "title": "Una web son puntos de luz. Mi trabajo es ponerlos en su sitio.",
@@ -63,7 +60,9 @@
       ],
       "url": "https://monalisa-bistrot.vercel.app/",
       "cta": "Visitar la web",
-      "image": "/projects/monalisa.webp"
+      "image": "/projects/monalisa.webp",
+      "side": "left",
+      "screen": "/projects/monalisa-web.webp"
     },
     {
       "id": "comodin",
@@ -77,7 +76,9 @@
       ],
       "url": "https://bar-comodin.vercel.app/",
       "cta": "Visitar la web",
-      "image": "/projects/comodin.webp"
+      "image": "/projects/comodin.webp",
+      "side": "right",
+      "screen": "/projects/comodin-web.webp"
     },
     {
       "id": "seggno",
@@ -91,7 +92,9 @@
       ],
       "url": "https://www.seggno.com/",
       "cta": "Visitar seggno.com",
-      "image": "/projects/seggno.webp"
+      "image": "/projects/seggno.webp",
+      "side": "left",
+      "screen": "/projects/seggno-web.webp"
     }
   ],
   "services": {
@@ -171,10 +174,10 @@
         },
         {
           "title": "Cookies",
-          "text": "Esta web no usa cookies de seguimiento ni de publicidad. Solo guarda en tu navegador el tema que elijas (claro u oscuro)."
+          "text": "Esta web no usa cookies de seguimiento ni de publicidad. Solo guarda en tu navegador si prefieres las luces encendidas o apagadas."
         }
       ]
     }
   },
-  "footer": "puntos en cada figura. Hecho con React y WebGL en Valencia."
+  "footer": "Rodado en tiempo real con React y WebGL en Valencia."
 }
