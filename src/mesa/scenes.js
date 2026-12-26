@@ -4,34 +4,39 @@
 const spread = (from, to, random) => from + (to - from) * random();
 
 const scenes = {
+  // El inicio no empieza revuelto: es el vídeo del escritorio, y al verse desde arriba
+  // lo sustituyen los objetos. Aquí está dónde deja el vídeo cada uno: x, y y ancho,
+  // con el fotograma a 2400 de ancho.
   inicio: {
-    seed: 5,
-    place(id, random, narrow) {
-      const wide = {
-        portatil: { x: 0.88, y: 0.92, turn: -0.28, size: 1.15, lift: 1 },
-        cascos: { x: 0.94, y: 0.47, turn: 0.6, size: 1.05, lift: 1 },
-        libreta: { x: 0.66, y: 0.02, turn: 0.3, size: 0.95, lift: 0.6 },
-        foto: { x: 0.795, y: 0.32, turn: 0.13, size: 1.45, lift: 0.4 },
-        raton: { x: 0.635, y: 0.88, turn: 0.45, size: 1.05, lift: 1 },
-        lapiz: { x: 0.34, y: 0.12, turn: -0.22, size: 1.1, lift: 0.4 },
-        cafe: { x: 0.945, y: 0.16, turn: 0.6, size: 1, lift: 1.1 },
-        llaves: { x: 0.55, y: 0.19, turn: -0.6, size: 1, lift: 0.5 },
-        movil: { x: 0.3, y: 1.02, turn: 1.25, size: 1, lift: 0.5 },
-        cable: { x: 0.015, y: 0.2, turn: 0.8, size: 1, lift: 0.6 },
-        regla: { x: 0.725, y: 0.64, turn: -1.1, size: 0.95, lift: 0.3 },
-        marca: { x: 0.45, y: 0.47, turn: 0.3, size: 1, lift: 1.2 },
-        zapatilla: { x: 0.47, y: 0.89, turn: -0.3, size: 0.95, lift: 1.1 },
-      };
-      const tall = {
-        portatil: { x: 0.92, y: 0.68, turn: -0.35, size: 1.05, lift: 1 },
-        cascos: { x: 0.08, y: 0.15, turn: -0.5, size: 1, lift: 1 },
-        libreta: { x: 0.94, y: 0.14, turn: 0.35, size: 0.9, lift: 0.6 },
-        foto: { x: 0.56, y: 0.19, turn: -0.14, size: 1.25, lift: 0.4 },
-        cafe: { x: 0.05, y: 0.62, turn: 0.6, size: 1, lift: 1.1 },
-        zapatilla: { x: 0.4, y: 0.69, turn: -0.35, size: 0.85, lift: 1.1 },
-      };
-      if (!narrow) return wide[id];
-      return tall[id] ?? { ...wide[id], y: 1.12 };
+    film: {
+      wide: {
+        portatil: [334, 120, 552],
+        cascos: [1244, 176, 358],
+        libreta: [1690, 205, 307],
+        raton: [997, 318, 124],
+        lapiz: [384, 753, 425],
+        cafe: [955, 640, 255],
+        llaves: [1784, 682, 165],
+        movil: [1375, 646, 152],
+        cable: [360, 901, 218],
+        regla: [671, 1001, 507],
+        marca: [1293, 965, 131],
+        zapatilla: [1529, 945, 524],
+      },
+      tall: {
+        portatil: [313, 128, 1204],
+        cascos: [409, 1294, 750],
+        libreta: [1342, 1336, 648],
+        raton: [1730, 571, 272],
+        lapiz: [618, 2911, 1058],
+        cafe: [359, 2233, 554],
+        llaves: [1696, 2325, 356],
+        movil: [1142, 2236, 302],
+        cable: [325, 3073, 468],
+        regla: [340, 3780, 1147],
+        marca: [1692, 3690, 306],
+        zapatilla: [991, 3100, 1142],
+      },
     },
   },
 

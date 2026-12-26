@@ -3,7 +3,7 @@
 .table-view { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(120% 95% at 55% 0%, rgb(255 255 255 / 0.3), transparent 55%), radial-gradient(120% 110% at 80% 110%, rgb(0 0 0 / 0.16), transparent 60%); }
 .table-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-.table-inicio { --mesa: #ff5b35; height: 330svh; }
+.table-inicio { --mesa: #ff5b35; height: 440svh; }
 .table-monalisa { --mesa: #27cbd6; height: 520svh; }
 .table-comodin { --mesa: #ffc72c; height: 520svh; }
 .table-seggno { --mesa: #00f5a0; height: 520svh; }
@@ -21,9 +21,7 @@
 }
 
 .project .table-word { font-family: "Playfair Display", serif; font-weight: 600; font-size: min(22.9vw, 46svh); padding-bottom: 3svh; }
-.hero-name { font-size: min(23.5vw, 40svh); font-weight: 780; font-stretch: 84%; letter-spacing: -0.035em; line-height: 0.86; padding: 1svh var(--margen) 0; justify-content: start; }
-.hero-name span { display: block; }
-.table:not([data-stage="loose"]) .table-word { opacity: 0; transform: scale(0.97); }
+.project:not([data-stage="loose"]) .table-word { opacity: 0; transform: scale(0.97); }
 
 /* Los textos salen cuando la mesa ya está ordenada */
 .table-text { position: absolute; left: var(--margen); transition: opacity 0.5s ease, transform 0.8s var(--curva); }
@@ -31,10 +29,13 @@
 .table:is([data-stage="loose"], [data-stage="order"]) .table-text { opacity: 0; transform: translateY(1.75rem); pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease; }
 
 /* ===== INICIO ===== */
-.hero-foot { position: absolute; left: var(--margen); right: var(--margen); bottom: clamp(1.25rem, 4svh, 2.5rem); display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; transition: opacity 0.4s ease, visibility 0s; }
-.hero-foot .button { background: #fff; color: var(--tinta); }
-.hero-intro { max-width: 21rem; font-weight: 520; line-height: 1.35; }
-.table-inicio:not([data-stage="loose"]) .hero-foot { opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+/* El nombre está en la pared, detrás del portátil, y se va por arriba cuando sube la cámara */
+.hero-name { font-size: min(14.6vw, calc((var(--pantalla-y, 29svh) - 2.8rem) * 1.12)); font-weight: 780; font-stretch: 84%; letter-spacing: -0.035em; line-height: 0.86; padding-top: calc(var(--pantalla-y, 29svh) - 0.77em); display: flex; justify-content: center; gap: 0.2em; transition: none; transform: translateY(calc(var(--sube, 0) * -250svh)); }
+/* La presentación, escrita en la pantalla del portátil */
+.hero-foot { position: absolute; left: var(--pantalla-x); top: var(--pantalla-y); width: var(--pantalla-w); height: var(--pantalla-h); display: flex; flex-direction: column; align-items: start; justify-content: space-between; padding: calc(var(--pantalla-w) * 0.045); color: #fff; font-size: calc(var(--pantalla-w) * 0.058); transition: opacity 0.4s ease, visibility 0s; }
+.hero-foot .button { background: #fff; color: var(--tinta); font-size: 0.95em; min-height: 2.75em; padding: 0.5em 1.1em; border-radius: 0.5em; }
+.hero-intro { font-weight: 520; line-height: 1.32; }
+.table-inicio:not([data-stage="loose"]) .hero-foot { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
 .about-frame { position: absolute; right: var(--margen); top: 50%; width: min(59vw, 122svh); aspect-ratio: 3 / 2; transform: translateY(-50%); pointer-events: none; }
 .about { top: 50%; width: min(31vw, 27rem); translate: 0 -50%; }
 .about-title { font-size: clamp(1.7rem, 2.7vw, 2.9rem); font-weight: 680; font-stretch: 92%; line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
@@ -68,8 +69,6 @@
 /* ===== MÓVIL Y TABLETA ===== */
 @media (max-width: 799px) {
   .project .table-word { font-size: 23vw; padding-bottom: 6svh; }
-  .hero-name { font-size: 28vw; padding-bottom: 6svh; }
-  .hero-foot { flex-direction: column; align-items: start; gap: 1rem; }
   .about-frame { left: var(--margen); right: var(--margen); top: 4.5rem; width: auto; transform: none; }
   .about { top: auto; bottom: 1.5rem; right: var(--margen); width: auto; translate: none; font-size: 0.97rem; line-height: 1.42; }
   .about-title { font-size: 1.6rem; }
@@ -80,6 +79,8 @@
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
+  .hero-intro { display: none; }
+  .hero-foot { justify-content: center; font-size: 0.85rem; }
   .about, .project-info { font-size: 0.8rem; line-height: 1.3; }
   .about-frame, .project-frame { width: min(58vw, 105svh); }
   .project-info .button { margin-top: 0.4em; min-height: 2.75rem; }
@@ -89,4 +90,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .table { height: 220svh; }
+}
+
+@media (max-width: 799px) and (max-height: 720px) and (orientation: portrait) {
+  .about { font-size: 0.84rem; line-height: 1.36; }
+  .about-title { font-size: 1.25rem; }
+}
+
+/* En vertical el portátil es pequeño: la presentación va en la pared */
+@media (max-aspect-ratio: 4/5) {
+  .hero-name { font-size: min(24vw, 12svh); padding: 3.6rem var(--margen) 0; flex-direction: column; justify-content: start; gap: 0; }
+  .hero-foot { left: var(--margen); right: var(--margen); top: calc(4.1rem + min(24vw, 12svh) * 1.72); bottom: 1.25rem; width: auto; height: auto; padding: 0; font-size: 0.97rem; }
 }

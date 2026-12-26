@@ -1,6 +1,6 @@
 # Portfolio de Álvaro Rosillo
 
-Cada proyecto es una mesa vista desde arriba con objetos reales revueltos. Al bajar se ordenan solos hasta formar la web de ese negocio. Hecho con React, Vite y canvas 2D, sin 3D ni librerías de animación.
+Empieza sentado delante de un escritorio. Al bajar, la cámara sube hasta verlo desde arriba. A partir de ahí, cada proyecto es una mesa vista desde arriba con objetos reales revueltos. Al bajar se ordenan solos hasta formar la web de ese negocio. Hecho con React, Vite y canvas 2D, sin 3D ni librerías de animación.
 
 ## Arrancarlo
 
@@ -20,11 +20,13 @@ En Vercel, la misma variable va en **Settings → Environment Variables**.
 ## Dónde está cada cosa
 
 - `src/data/portfolio.json`: todos los textos, proyectos y enlaces.
-- `src/mesa/scenes.js`: cómo está de revuelta cada mesa (sitio, giro y tamaño de cada objeto, en ordenador y en móvil).
+- `src/mesa/scenes.js`: cómo está de revuelta cada mesa (sitio, giro y tamaño de cada objeto, en ordenador y en móvil) y, en el inicio, dónde deja el vídeo cada objeto.
 - `src/mesa/table.js`: lee el scroll y dibuja los objetos, sus sombras y la web final.
+- `src/mesa/film.js`: el vídeo del escritorio, fotograma a fotograma según el scroll. Baja primero unos pocos y luego el resto.
 - `src/mesa/pieces.js`: carga las fotos de los objetos.
 - `src/hooks/useTable.js`: une una sección de React con su mesa.
 - `src/styles/tables.css`: el color de cada mesa y dónde va cada texto.
+- `public/mesa/escritorio/`: los fotogramas, apaisados (`ancho`, 121) y verticales (`alto`, 61). Los `delante-` son el portátil y los cascos recortados, para que el nombre pase por detrás.
 - `public/mesa/`: por cada mesa, `id.webp` (los objetos recortados en una sola imagen), `id-sombra.webp` (sus sombras) e `id.json` (`s`: dónde está en la imagen, `b`: dónde está su sombra, `r`: dónde acaba, en una web de 2400 × 1600).
 
 ## Añadir un proyecto
@@ -36,4 +38,4 @@ En Vercel, la misma variable va en **Settings → Environment Variables**.
 
 ## Accesibilidad
 
-Con "reducir movimiento" activado no hay viaje: la mesa está revuelta o ya ordenada. Los objetos son decoración y todo el texto es HTML normal. Si las fotos no cargan, se ve la captura de la web.
+Con "reducir movimiento" activado no hay viaje: la mesa está revuelta o ya ordenada, y del vídeo solo se carga la primera imagen. Los objetos son decoración y todo el texto es HTML normal. Si las fotos no cargan, se ve la captura de la web.
