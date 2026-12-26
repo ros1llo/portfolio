@@ -1,39 +1,16 @@
-import SocialLinks from "./SocialLinks";
-import "./Hero.css";
-
-function Hero({ hero, social }) {
+function Hero({ name, hero }) {
   return (
-    <section id="hero" className="hero">
-      <div className="hero-text">
-        <p className="hero-eyebrow">
-          <span className="hero-dot" aria-hidden="true"></span>
-          {hero.eyebrow}
-        </p>
-
-        <h1 className="hero-name">
-          {hero.firstName}
-          <br />
-          <em>{hero.lastName}</em>
-        </h1>
-
-        <ul className="hero-disciplines">
-          {hero.disciplines.map((discipline) => (
-            <li key={discipline}>{discipline}</li>
-          ))}
-        </ul>
-
-        <p className="hero-tagline">{hero.tagline}</p>
-
-        <div className="hero-ctas">
-          <a href="#proyectos" className="btn btn--primario">Ver proyectos</a>
-          <a href="#contacto" className="btn btn--secundario">Hablemos →</a>
+    <section id="inicio" className="scene hero" data-scene="portada">
+      <div className="scene-view">
+        <h1 className="hero-name">{name.join(" ")}</h1>
+        <div className="stage hero-stage" data-stage>
+          <img src={hero.photo} alt="" width="326" height="398" />
         </div>
 
-        <SocialLinks items={social} className="hero-social" />
-      </div>
-
-      <div className="hero-media">
-        <img src={hero.photo} alt={hero.photoAlt} fetchPriority="high" />
+        <div className="hero-foot">
+          <p className="hero-intro">{hero.intro}</p>
+          <a href="#contacto" className="button">{hero.status}</a>
+        </div>
       </div>
     </section>
   );

@@ -1,0 +1,185 @@
+/* Cada sección se monta sobre el final de la anterior. Las dos se quedan fijas durante --viaje,
+   y en ese tramo src/film/engine.js pasa la cámara de un plano al otro.
+   --estancia es lo que dura la sección quieta en pantalla */
+.scene {
+  --viaje: 110svh;
+  --estancia: 110svh;
+  position: relative;
+  height: calc(var(--estancia) + 2 * var(--viaje) + 100svh);
+  margin-top: calc(-100svh - var(--viaje));
+  pointer-events: none;
+}
+
+/* Los enlaces del menú llevan al final del viaje, no al principio */
+.scene, #proyectos { scroll-margin-top: -111svh; }
+#inicio { scroll-margin-top: 0; }
+
+.scene-view {
+  --shift: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: 5rem var(--margen) clamp(1.5rem, 5svh, 3.25rem);
+  overflow: clip;
+  pointer-events: auto;
+}
+
+/* Hueco donde el motor encaja la placa. La foto solo se ve si no hay WebGL */
+.stage { display: block; }
+.stage img { display: none; width: 100%; height: 100%; object-fit: contain; }
+.sin-pelicula .stage img { display: block; }
+
+/* ===== INICIO ===== */
+.hero { --estancia: 40svh; height: calc(var(--estancia) + var(--viaje) + 100svh); margin-top: 0; }
+.hero-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sin-pelicula .hero-name { position: static; width: auto; height: auto; clip-path: none; font-size: 9vw; font-weight: 620; line-height: 1; }
+.hero-stage { position: absolute; inset: 5.5rem 7vw 11.5rem; }
+.sin-pelicula .hero-stage { inset: 12vw 7vw 11.5rem; }
+
+.hero-foot {
+  position: absolute;
+  inset: auto var(--margen) clamp(1.5rem, 5svh, 3.25rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero-intro { max-width: 27rem; font-size: 1.1em; line-height: 1.4; text-wrap: balance; }
+
+/* ===== SOBRE MÍ ===== */
+.about { --estancia: 200svh; }
+.about .scene-view { display: grid; align-items: end; }
+.about-stage { position: absolute; inset: 0; }
+.about-title, .about-body { grid-area: 1 / 1; position: relative; transition: opacity 0.6s ease, transform 1s var(--curva); }
+
+.about-title {
+  max-width: 12.5em;
+  font-size: clamp(2.4rem, 5.6vw, 6.4rem);
+  font-weight: 560;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.about-body { display: grid; gap: 1.1rem; justify-self: end; width: min(36rem, 100%); font-size: 1.1em; opacity: 0; transform: translateY(12svh); }
+.about.is-reading .about-title { opacity: 0; transform: translateY(-12svh); }
+.about.is-reading .about-body { opacity: 1; transform: none; }
+
+/* Sombra bajo el texto: aquí la placa llena la pantalla */
+.about .scene-view::after {
+  content: "";
+  position: absolute;
+  inset: 25% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.86) 75%);
+}
+
+.about .scene-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.62);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.about.is-reading .scene-view::before { opacity: 1; }
+
+.about .about-title, .about .about-body { z-index: 1; color: #f3efe8; }
+
+/* ===== PROYECTOS ===== */
+.project .scene-view { display: grid; grid-template-columns: minmax(17rem, 24rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+.project-info { grid-area: 1 / 1; transform: translateY(calc(var(--shift) * 14svh)); }
+.project-stage { grid-area: 1 / 2; width: min(100%, 100svh); justify-self: center; aspect-ratio: 3 / 2; margin-bottom: 4svh; }
+.project-right .scene-view { grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem); }
+.project-right .project-info { grid-area: 1 / 2; }
+.project-right .project-stage { grid-area: 1 / 1; }
+
+.project-name { margin-bottom: 1.1rem; font-size: clamp(3rem, 5.4vw, 6rem); font-weight: 580; line-height: 0.95; letter-spacing: -0.045em; }
+.project-kind { margin-bottom: 0.9rem; font-size: 1.15em; font-weight: 560; line-height: 1.25; }
+.project-info > p:not(.project-kind) { color: var(--apagado); }
+.project-facts { margin: 1.3rem 0 1.9rem; font-weight: 500; }
+.project-facts li { padding: 0.15rem 0; }
+
+/* ===== QUÉ HAGO ===== */
+.services { --estancia: 300svh; }
+.services .scene-view { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 4vw; }
+.services-stage { grid-area: 1 / 2; width: 100%; aspect-ratio: 3 / 2; }
+.services-list { grid-area: 1 / 1; }
+
+.service button {
+  font-size: clamp(2rem, 3.9vw, 4.6rem);
+  font-weight: 560;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  text-align: left;
+  color: var(--apagado);
+  opacity: 0.62;
+  transition: opacity 0.4s ease, color 0.4s ease;
+}
+
+.service button:hover { opacity: 1; }
+.service.is-active button { opacity: 1; color: var(--tinta); }
+.service-text { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s var(--curva); }
+.service-text p { overflow: hidden; max-width: 28rem; font-size: 1.05em; visibility: hidden; transition: visibility 0.6s; }
+.service.is-active .service-text { grid-template-rows: 1fr; }
+.service.is-active .service-text p { visibility: visible; padding: 0.4rem 0 1.4rem; }
+
+/* ===== MÓVIL ===== */
+@media (max-width: 799px) {
+  /* El reflejo de la mesa queda detrás del texto: se apaga para que se lea */
+  .project-info, .services-list, .hero-foot { isolation: isolate; }
+  .project-info::before, .services-list::before, .hero-foot::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -4.5rem calc(-1 * var(--margen)) -4rem;
+    background: linear-gradient(transparent, var(--fondo) 5rem);
+    opacity: 0.86;
+  }
+  .services-list { position: relative; }
+  .hero-stage { inset: 5.2rem 1.25rem 11.5rem; }
+  .hero-foot { display: block; }
+  .hero-intro { margin-bottom: 1rem; font-size: 1rem; }
+  .about-body { font-size: 1rem; }
+  .project .scene-view, .project-right .scene-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; }
+  .project-stage, .project-right .project-stage { grid-area: 1 / 1; width: 92%; margin: 0; }
+  .project-info, .project-right .project-info { grid-area: 2 / 1; font-size: 1rem; }
+  .project-name { margin-bottom: 0.7rem; font-size: 3rem; }
+  .project-kind { margin-bottom: 0.5rem; }
+  .project-facts { margin: 0.8rem 0 1.1rem; }
+  .services .scene-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; }
+  .services-stage { grid-area: 1 / 1; width: 88%; justify-self: center; }
+  .services-list { grid-area: 2 / 1; }
+  .service button { min-height: 44px; font-size: min(8.6vw, 2.6rem); }
+}
+
+/* Pantallas bajas (móvil tumbado): todo tiene que caber sin salirse de la escena */
+@media (max-height: 560px) {
+  .scene-view { padding-top: 3.8rem; padding-bottom: 1rem; font-size: 0.95rem; }
+  .hero-stage { inset: 3.6rem 7vw 5.4rem; }
+  .hero-foot { display: flex; bottom: 1rem; }
+  .hero-intro { margin: 0; font-size: 0.95rem; }
+  .about-title { font-size: 12svh; }
+  .about-body { font-size: 0.95rem; width: min(46rem, 100%); gap: 0.6rem; }
+  .project .scene-view { grid-template: 1fr / minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; }
+  .project-right .scene-view { grid-template: 1fr / minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; }
+  .project-info { grid-area: 1 / 1; font-size: 0.95rem; line-height: 1.4; }
+  .project-stage { grid-area: 1 / 2; }
+  .project-right .project-info { grid-area: 1 / 2; }
+  .project-right .project-stage { grid-area: 1 / 1; }
+  .project-name { font-size: 14svh; margin-bottom: 0.6rem; }
+  .project-facts { display: none; }
+  .project-info .button { margin-top: 0.8rem; min-height: 44px; }
+  .services .scene-view { grid-template: 1fr / minmax(0, 1.1fr) minmax(0, 1fr); }
+  .services-stage { grid-area: 1 / 2; }
+  .services-list { grid-area: 1 / 1; }
+  .service button { font-size: 8.6svh; min-height: 0; }
+  .service-text p { font-size: 0.95rem; }
+}
+
+/* Contacto es más largo que la pantalla: el hueco final lo mantiene fijo durante el viaje */
+.contact { height: auto; }
+.contact::after { content: ""; display: block; height: var(--viaje); }
+.contact .scene-view { height: auto; min-height: 100svh; overflow: visible; }

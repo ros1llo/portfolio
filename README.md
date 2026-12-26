@@ -1,16 +1,43 @@
-# React + Vite
+# Portfolio de Álvaro Rosillo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Un solo objeto rodado como un anuncio de producto: una placa de cristal que enseña el retrato, los píxeles de cerca, las webs hechas y, al abrirse, las capas de una web. La cámara avanza con el scroll. Hecho con React, Vite y WebGL 2 sin librerías 3D.
 
-Currently, two official plugins are available:
+## Arrancarlo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+El formulario usa [Web3Forms](https://web3forms.com). Para que funcione en local, crea un archivo `.env.local` en la raíz:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+VITE_WEB3FORMS_KEY=tu-clave
+```
 
-## Expanding the ESLint configuration
+En Vercel, la misma variable va en **Settings → Environment Variables**.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Dónde está cada cosa
+
+- `src/data/portfolio.json`: todos los textos, proyectos y enlaces.
+- `src/components/`: el HTML de cada sección. `data-scene` marca una sección y `data-stage` el hueco donde se encaja la placa.
+- `src/film/shots.js`: el plano de cada sección (giro, altura de la cámara, tamaño).
+- `src/film/engine.js`: lee el scroll y pasa de un plano a otro.
+- `src/film/shaders.js`: el cristal, los focos, la mesa y los píxeles.
+- `src/film/images.js`: la portada, los mensajes y las cuatro capas.
+- `src/film/renderer.js`: habla con la tarjeta gráfica.
+- `src/styles/`: CSS.
+
+## Añadir un proyecto
+
+1. Añade un objeto a `projects` en `portfolio.json`. El orden del array es el orden en la web.
+2. En `public/projects/` pon `id.webp` (1440 × 960) y `id-web.webp`, la web entera a 1280 px de ancho y como mucho 4096 de alto.
+3. Añade su plano en `src/film/shots.js`, con el mismo `id`.
+
+## Cambiar la foto
+
+`retrato.webp` y `relieve.webp` van en pareja: el segundo guarda el volumen de la cara (orientación de la piel en rojo y verde, profundidad en azul). Si cambias la foto hay que volver a sacar el relieve.
+
+## Accesibilidad
+
+Con "reducir movimiento" activado la cámara cambia de plano por corte. Sin WebGL se ven las fotos normales. En equipos lentos la escena baja de resolución mientras se mueve y vuelve a toda en cuanto se para.

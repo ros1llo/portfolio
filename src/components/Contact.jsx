@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import SocialLinks from "./SocialLinks";
-import "./Contact.css";
+import PrivacyPolicy from "./PrivacyPolicy";
 
-const INITIAL_VALUES = { name: "", email: "", phone: "", reason: "", message: "", botcheck: "" };
+const INITIAL_VALUES = { name: "", email: "", phone: "", reason: "", message: "", privacy: false, botcheck: "" };
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validate(values) {
@@ -17,17 +17,26 @@ function validate(values) {
 
   if (values.message.trim().length < 10) errors.message = "Cuéntame un poco más (mínimo 10 caracteres).";
 
+  if (!values.privacy) errors.privacy = "Tienes que aceptar la política de privacidad para que pueda responderte.";
+
   return errors;
 }
 
-function Contact({ contact, social }) {
+function Contact({ contact, social, footer, sent, onSent }) {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
+  const dialogRef = useRef(null);
+
+  const openPrivacy = () => {
+    dialogRef.current.showModal();
+    dialogRef.current.scrollTop = 0; // el foco va al botón Cerrar, que está abajo del todo
+  };
 
   const handleChange = (event) => {
-    const { name, value } = event.target;
-    setValues((current) => ({ ...current, [name]: value }));
+    const { name, type, value, checked } = event.target;
+    const newValue = type === "checkbox" ? checked : value;
+    setValues((current) => ({ ...current, [name]: newValue }));
 
     if (errors[name]) {
       setErrors((current) => {
@@ -70,8 +79,9 @@ function Contact({ contact, social }) {
       const result = await response.json();
 
       if (result.success) {
-        setStatus("success");
+        setStatus("idle");
         setValues(INITIAL_VALUES);
+        onSent(true);
       } else {
         setStatus("error");
       }
@@ -81,23 +91,22 @@ function Contact({ contact, social }) {
   };
 
   return (
-    <section id="contacto" className="contact">
-      <div className="contact-inner">
+    <section id="contacto" className="scene contact" data-scene="contacto">
+      <div className="scene-view">
+      <h2 className="sr-only">{contact.title}</h2>
+      <div className="stage contact-stage" data-stage></div>
+
+      <div className="contact-grid">
         <div className="contact-intro">
-          <p className="seccion-label">{contact.label}</p>
-          <h2 className="contact-title">{contact.title} <em>{contact.titleAccent}</em></h2>
           <p className="contact-text">{contact.text}</p>
-          <p className="contact-direct">
-            O escríbeme directamente a <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          </p>
-          <SocialLinks items={social} className="contact-social" />
+          <a href={`mailto:${contact.email}`} className="contact-email">{contact.email}</a>
+          <SocialLinks items={social} />
         </div>
 
-        {status === "success" ? (
+        {sent ? (
           <div className="contact-success" role="status">
-            <p className="contact-success-title">¡Mensaje enviado!</p>
-            <p>Gracias por escribirme. Te responderé muy pronto.</p>
-            <button type="button" className="btn btn--secundario" onClick={() => setStatus("idle")}>Enviar otro mensaje</button>
+            <p className="contact-text">Mensaje enviado. Te respondo muy pronto.</p>
+            <button type="button" className="button" onClick={() => onSent(false)}>Enviar otro mensaje</button>
           </div>
         ) : (
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
@@ -139,9 +148,19 @@ function Contact({ contact, social }) {
               {errors.message && <p className="field-error">{errors.message}</p>}
             </div>
 
+            <div className="field">
+              <div className="privacy-check">
+                <input id="privacy" name="privacy" type="checkbox" checked={values.privacy} onChange={handleChange} aria-invalid={Boolean(errors.privacy)} />
+                <label htmlFor="privacy">He leído y acepto la política de privacidad.</label>
+                <button type="button" className="privacy-link" onClick={openPrivacy}>Leerla</button>
+              </div>
+              {errors.privacy && <p className="field-error">{errors.privacy}</p>}
+              <p className="privacy-summary">{contact.privacy.summary}</p>
+            </div>
+
             <input type="text" name="botcheck" value={values.botcheck} onChange={handleChange} className="honeypot" tabIndex="-1" autoComplete="off" aria-hidden="true" />
 
-            <button type="submit" className="btn btn--primario contact-submit" disabled={status === "sending"}>
+            <button type="submit" className="button contact-submit" disabled={status === "sending"}>
               {status === "sending" ? "Enviando…" : "Enviar mensaje"}
             </button>
 
@@ -151,6 +170,16 @@ function Contact({ contact, social }) {
           </form>
         )}
       </div>
+
+      <footer className="footer">
+        <p>© {new Date().getFullYear()} Álvaro Rosillo</p>
+        <p>{footer}</p>
+        <a href="#inicio">Volver arriba</a>
+      </footer>
+
+      </div>
+
+      <PrivacyPolicy privacy={contact.privacy} dialogRef={dialogRef} />
     </section>
   );
 }

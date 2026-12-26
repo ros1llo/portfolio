@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 
+// La web empieza con el estudio a oscuras; "claro" es encender las luces
 function getInitialTheme() {
   try {
-    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+    return localStorage.getItem("luces") === "encendidas" ? "light" : "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 
@@ -14,7 +15,7 @@ function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
-      localStorage.setItem("theme", theme);
+      localStorage.setItem("luces", theme === "light" ? "encendidas" : "apagadas");
     } catch {
       // si no se puede guardar, el tema funciona igual en esta visita
     }

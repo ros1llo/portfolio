@@ -1,71 +1,34 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
-import "./Navbar.css";
 
-function Navbar({ logo, links, theme, onToggleTheme }) {
+function Navbar({ name, links, theme, onToggleTheme }) {
   const [hidden, setHidden] = useState(false);
-  const [atTop, setAtTop] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-
-      setAtTop(y < 10);
-
-      if (y > lastScrollY.current && y > 120) {
-        setHidden(true);   // bajando → esconder
-      } else if (y < lastScrollY.current) {
-        setHidden(false);  // subiendo → mostrar
-      }
-
+      // Escondida al bajar, visible al subir
+      if (Math.abs(y - lastScrollY.current) < 4) return;
+      setHidden(y > lastScrollY.current && y > 120);
       lastScrollY.current = y;
     };
 
-    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
-
-  const navClasses = [
-    "navbar",
-    !atTop && "navbar--solid",
-    hidden && !menuOpen && "navbar--hidden",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <nav className={navClasses}>
-      <a href="#hero" className="navbar-logo" onClick={closeMenu}>
-        {logo}
-      </a>
+    <nav className={hidden ? "navbar is-hidden" : "navbar"} aria-label="Principal" onFocus={() => setHidden(false)}>
+      <a href="#inicio" className="navbar-name">{name.join(" ")}</a>
 
-      <ul className={`navbar-links ${menuOpen ? "is-open" : ""}`}>
+      <ul className="navbar-links">
         {links.map((link) => (
-          <li key={link.id}>
-            <a href={`#${link.id}`} onClick={closeMenu}>
-              {link.label}
-            </a>
-          </li>
+          <li key={link.id}><a href={`#${link.id}`}>{link.label}</a></li>
         ))}
       </ul>
 
-      <div className="navbar-actions">
-        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-        <button
-          className={`navbar-toggle ${menuOpen ? "is-open" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={menuOpen}
-        >
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+      <ThemeToggle theme={theme} onToggle={onToggleTheme} />
     </nav>
   );
 }
