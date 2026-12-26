@@ -1,44 +1,51 @@
+import { useState } from "react";
 import data from "./data/portfolio.json";
 import useTheme from "./hooks/useTheme";
+import useLenis from "./hooks/useLenis";
+import useDots from "./hooks/useDots";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
-import Divider from "./components/Divider";
-import Technologies from "./components/Technologies";
-import Projects from "./components/Projects";
-import Seggno from "./components/Seggno";
-import Skills from "./components/Skills";
+import Project from "./components/Project";
+import Services from "./components/Services";
 import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import useLenis from "./hooks/useLenis";
 
 function App() {
   const { theme, toggleTheme } = useTheme();
-  useLenis();
+  const { canvasRef, engineRef, step } = useDots(theme);
+  const [sent, setSent] = useState(false);
+  const lenisRef = useLenis();
+
+  const goToService = (index) => {
+    const top = engineRef.current.scrollOf("servicios", index);
+    if (lenisRef.current) lenisRef.current.scrollTo(top);
+    else window.scrollTo(0, top);
+  };
+
+  const handleSent = (value) => {
+    setSent(value);
+    engineRef.current.setThanks(value);
+  };
 
   return (
     <>
-      <Navbar
-        logo={data.logo}
-        links={data.nav}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
+      <a href="#proyectos" className="skip-link">Saltar a los proyectos</a>
+      <div ref={canvasRef} className="dots" aria-hidden="true"></div>
+
+      <Navbar name={data.name} links={data.nav} theme={theme} onToggleTheme={toggleTheme} />
 
       <main>
-        <Hero hero={data.hero} social={data.social} />
-        <Divider />
+        <Hero name={data.name} hero={data.hero} />
         <About about={data.about} />
-        <Divider />
-        <Technologies tech={data.tech} />
-        <Divider />
-        <Projects projects={data.projects} />
-        <Seggno seggno={data.seggno} />
 
-        <Skills skills={data.skills} />
-        <Contact contact={data.contact} social={data.social} />
-        
-        <Footer footer={data.footer} social={data.social} />
+        <div id="proyectos">
+          {data.projects.map((project) => (
+            <Project key={project.id} project={project} />
+          ))}
+        </div>
+
+        <Services services={data.services} active={step.scene === "servicios" ? step.index : -1} onSelect={goToService} />
+        <Contact contact={data.contact} social={data.social} footer={data.footer} sent={sent} onSent={handleSent} />
       </main>
     </>
   );

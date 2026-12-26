@@ -1,10 +1,9 @@
 {
-  "logo": "AR.DEV",
+  "name": [
+    "Álvaro",
+    "Rosillo"
+  ],
   "nav": [
-    {
-      "id": "sobre",
-      "label": "Sobre mí"
-    },
     {
       "id": "proyectos",
       "label": "Proyectos"
@@ -36,190 +35,93 @@
     }
   ],
   "hero": {
-    "eyebrow": "Disponible para prácticas · Valencia",
-    "firstName": "Álvaro",
-    "lastName": "Rosillo",
-    "disciplines": [
-      "Desarrollo web",
-      "React",
-      "SEO local",
-      "WordPress"
-    ],
-    "tagline": "Construyo webs rápidas y cuidadas para negocios reales. Estudiante de DAW y fundador de Seggno.",
-    "card": {
-      "photo": "/foto-card.webp",
-      "photoAlt": "Retrato de Álvaro Rosillo",
-      "role": "Desarrollador web",
-      "handle": "ros1llo",
-      "status": "Disponible para prácticas",
-      "cta": "Contactar"
-    }
+    "intro": "Desarrollador web en Valencia. Hago webs para negocios locales con mi agencia, Seggno.",
+    "status": "Disponible para prácticas",
+    "hintMouse": "Pásame el ratón por la cara",
+    "hintTouch": "Tócame la cara",
+    "photo": "/retrato.webp",
+    "photoAlt": "Retrato de Álvaro Rosillo hecho con puntos"
   },
   "about": {
-    "label": "// 01 — sobre mí",
-    "text": "Soy Álvaro, desarrollador web en Valencia. Estudio DAW y soy fundador de *Seggno,* donde diseño y programo webs para *negocios* *locales* que quieren crecer en internet. Me importan los detalles: que cargue rápido, que se vea bien y que *funcione.*"
-  },
-  "tech": {
-    "label": "// 02 — tecnologías",
-    "items": [
-      {
-        "id": "html",
-        "label": "HTML"
-      },
-      {
-        "id": "css",
-        "label": "CSS"
-      },
-      {
-        "id": "js",
-        "label": "JavaScript"
-      },
-      {
-        "id": "react",
-        "label": "React"
-      },
-      {
-        "id": "wordpress",
-        "label": "WordPress"
-      },
-      {
-        "id": "php",
-        "label": "PHP"
-      },
-      {
-        "id": "java",
-        "label": "Java"
-      },
-      {
-        "id": "mysql",
-        "label": "MySQL"
-      },
-      {
-        "id": "git",
-        "label": "Git"
-      },
-      {
-        "id": "github",
-        "label": "GitHub"
-      },
-      {
-        "id": "figma",
-        "label": "Figma"
-      },
-      {
-        "id": "vercel",
-        "label": "Vercel"
-      }
-    ]
-  },
-  "projects": {
-    "label": "// 03 — proyectos",
-    "title": "Proyectos seleccionados",
-    "items": [
-      {
-        "id": "monalisa",
-        "name": "Monalisa Il Bistrot",
-        "category": "Restaurante · Cliente",
-        "team": "Seggno",
-        "description": "Web de cinco páginas para un restaurante italiano de Valencia, con reservas online y galería de platos.",
-        "stack": [
-          "Astro",
-          "CSS",
-          "JavaScript"
-        ],
-        "url": "https://monalisa-bistrot.vercel.app/",
-        "image": "/projects/monalisa.webp",
-        "role": "Diseño y desarrollo",
-        "year": "2026"
-      },
-      {
-        "id": "comodin",
-        "name": "Bar Comodín",
-        "category": "Bar de espectáculos · Cliente",
-        "role": "Diseño y desarrollo",
-        "team": "Seggno",
-        "description": "Web de una página para un bar de transformismo en Sitges: el show, la galería, llamada directa y cómo llegar.",
-        "stack": [
-          "HTML",
-          "CSS",
-          "JavaScript"
-        ],
-        "url": "https://bar-comodin.vercel.app/",
-        "image": "/projects/comodin.webp",
-        "year": "2026"
-      },
-      {
-        "id": "fisiovida",
-        "name": "FisioVida",
-        "category": "Clínica · Demo",
-        "description": "Web de cinco páginas para una clínica ficticia, con formulario de reservas validado en JavaScript.",
-        "stack": [
-          "HTML",
-          "CSS",
-          "JavaScript"
-        ],
-        "url": "https://github.com/ros1llo/clinica-fisioterapia",
-        "image": "/projects/fisiovida.webp",
-        "role": "Diseño y desarrollo",
-        "year": "2026",
-        "cta": "Ver código →"
-      }
-    ]
-  },
-  "seggno": {
-    "label": "// 04 — seggno",
-    "wordmark": "seggno.",
-    "title": "Mi agencia de webs para negocios locales.",
-    "text": "La fundé en Valencia en febrero de 2026. Me encargo de todo el camino: la primera reunión con el cliente, el diseño, el código y que la web siga funcionando después de publicarla.",
-    "services": [
-      "Diseño y desarrollo web",
-      "Mantenimiento mensual",
-      "Redes sociales"
+    "title": "Una web son puntos de luz. Mi trabajo es ponerlos en su sitio.",
+    "paragraphs": [
+      "Estudio segundo de Desarrollo de Aplicaciones Web y en febrero de 2026 fundé Seggno. Llevo cada proyecto de principio a fin: la primera reunión, el diseño, el código y lo que venga después de publicar.",
+      "Este año he dado el salto de HTML y CSS a React. El deporte me enseñó a ser disciplinado y a rendir bajo presión, y eso va en cada entrega."
     ],
-    "clientsLabel": "Clientes",
-    "clients": [
-      "Monalisa Il Bistrot",
-      "Bar Comodín"
-    ],
-    "url": "https://seggno.com",
-    "cta": "Visitar seggno.com →"
+    "tech": "HTML, CSS, JavaScript, React, WordPress, PHP, Java, MySQL, Git, Figma y Vercel"
   },
-  "skills": {
-    "label": "// 05 — qué hago",
-    "title": "Qué",
-    "titleAccent": "hago.",
+  "projects": [
+    {
+      "id": "monalisa",
+      "name": "Monalisa",
+      "kind": "Restaurante italiano, Valencia",
+      "description": "Cinco páginas con la carta, la galería y reservas online. También llevo su mantenimiento y sus redes.",
+      "facts": [
+        "Diseño y desarrollo",
+        "2026",
+        "Astro, CSS y JavaScript"
+      ],
+      "url": "https://monalisa-bistrot.vercel.app/",
+      "cta": "Visitar la web",
+      "image": "/projects/monalisa.webp"
+    },
+    {
+      "id": "comodin",
+      "name": "Comodín",
+      "kind": "Bar de transformismo, Sitges",
+      "description": "Una sola página para un local con casi 70 años de historia: el show, el ambiente y cómo llegar.",
+      "facts": [
+        "Diseño y desarrollo",
+        "2026",
+        "HTML, CSS y JavaScript"
+      ],
+      "url": "https://bar-comodin.vercel.app/",
+      "cta": "Visitar la web",
+      "image": "/projects/comodin.webp"
+    },
+    {
+      "id": "seggno",
+      "name": "Seggno",
+      "kind": "Mi agencia, Valencia",
+      "description": "La fundé para que los negocios de barrio tengan webs a la altura. Diseño, desarrollo, mantenimiento y redes sociales.",
+      "facts": [
+        "Fundador",
+        "Desde febrero de 2026",
+        "Next.js, TypeScript y GSAP"
+      ],
+      "url": "https://www.seggno.com/",
+      "cta": "Visitar seggno.com",
+      "image": "/projects/seggno.webp"
+    }
+  ],
+  "services": {
+    "title": "Qué hago",
     "items": [
       {
         "id": "frontend",
-        "title": "Desarrollo frontend",
-        "description": "Interfaces en React y JavaScript: rápidas, adaptadas a móvil y fáciles de mantener.",
-        "image": "/skills/frontend.webp"
+        "title": "Frontend",
+        "description": "Interfaces en React y JavaScript: rápidas, adaptadas a móvil y fáciles de mantener."
       },
       {
-        "id": "webs-negocio",
+        "id": "negocio",
         "title": "Webs para negocios",
-        "description": "De la idea a la web publicada: estructura, textos, formularios y puesta en marcha.",
-        "image": "/skills/webs.webp"
+        "description": "De la idea a la web publicada: estructura, textos, formularios y puesta en marcha."
       },
       {
-        "id": "seo-local",
+        "id": "seo",
         "title": "SEO local",
-        "description": "Que te encuentren en tu barrio: ficha de Google, contenido local y una web técnicamente rápida.",
-        "image": "/skills/seo.webp"
+        "description": "Que te encuentren en tu barrio: ficha de Google, contenido local y una web técnicamente rápida."
       },
       {
         "id": "diseno",
         "title": "Diseño de interfaces",
-        "description": "Maqueto y pruebo las ideas en Figma antes de escribir una línea de código.",
-        "image": "/skills/diseno.webp"
+        "description": "Maqueto y pruebo las ideas en Figma antes de escribir una línea de código."
       }
     ]
   },
   "contact": {
-    "label": "// 06 — contacto",
-    "title": "Hablemos",
-    "titleAccent": "de tu proyecto.",
-    "text": "¿Buscas un desarrollador en prácticas o una web para tu negocio? Cuéntame qué necesitas y te respondo en menos de 24 horas.",
+    "title": "¿Hablamos?",
+    "text": "Si buscas a alguien en prácticas o necesitas una web para tu negocio, cuéntamelo. Respondo en menos de 24 horas.",
     "email": "a.rosolmedo@gmail.com",
     "reasons": [
       {
@@ -274,9 +176,5 @@
       ]
     }
   },
-  "footer": {
-    "tagline": "Entre el código y el diseño.",
-    "wordmark": "Rosillo",
-    "name": "Álvaro Rosillo"
-  }
+  "footer": "puntos, los mismos de principio a fin. Hecho con React y WebGL en Valencia."
 }

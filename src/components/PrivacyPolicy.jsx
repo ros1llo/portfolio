@@ -16,7 +16,7 @@ function PrivacyPolicy({ privacy, dialogRef }) {
             <p>{section.text}</p>
           </section>
         ))}
-        <button type="button" className="btn btn--primario" onClick={close}>Cerrar</button>
+        <button type="button" className="button" onClick={close}>Cerrar</button>
       </div>
     </dialog>
   );

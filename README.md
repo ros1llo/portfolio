@@ -1,6 +1,6 @@
 # Portfolio de Álvaro Rosillo
 
-Portfolio personal hecho con React y Vite. Tema claro y oscuro, animaciones ligadas al scroll y formulario de contacto.
+Una sola idea: una web son puntos de luz. Los mismos puntos forman el retrato, las capturas de los proyectos, los iconos y el saludo del final, y viajan de una sección a otra con el scroll. Hecho con React, Vite y WebGL 2 sin librerías 3D.
 
 ## Arrancarlo
 
@@ -20,14 +20,19 @@ En Vercel, la misma variable va en **Settings → Environment Variables**.
 ## Dónde está cada cosa
 
 - `src/data/portfolio.json`: todos los textos, proyectos y enlaces.
-- `src/components/`: un componente y su CSS por sección.
-- `src/hooks/`: tema, scroll suave (Lenis) y progreso de scroll.
-- `public/projects/` y `public/skills/`: capturas e imágenes.
+- `src/components/`: el HTML de cada sección. `data-scene` marca una sección y `data-dots` el hueco donde se colocan los puntos.
+- `src/dots/shapes.js`: convierte fotos, textos e iconos en listas de puntos.
+- `src/dots/engine.js`: lee el scroll y decide qué figura toca.
+- `src/dots/renderer.js`: dibuja los puntos con la tarjeta gráfica.
+- `src/dots/palettes.js`: colores de cada sección en claro y en oscuro.
+- `src/styles/`: CSS.
 
 ## Añadir un proyecto
 
-Añade un objeto a `projects.items` en `portfolio.json` y su captura (960 × 640, `.webp`) en `public/projects/`. El orden del array es el orden en la web.
+1. Añade un objeto a `projects` en `portfolio.json`. El orden del array es el orden en la web.
+2. Pon su captura (1440 × 960, `.webp`) en `public/projects/`.
+3. Añade su fondo y su tinta en `src/dots/palettes.js`, con el mismo `id`.
 
-## Créditos
+## Accesibilidad
 
-La tarjeta del inicio está basada en el ProfileCard de [React Bits](https://reactbits.dev).
+Con "reducir movimiento" activado no hay scroll suave, oleaje ni viaje de puntos. Sin WebGL se ven las fotos normales.

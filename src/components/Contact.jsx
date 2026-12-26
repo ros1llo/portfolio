@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import SocialLinks from "./SocialLinks";
 import PrivacyPolicy from "./PrivacyPolicy";
-import "./Contact.css";
 
 const INITIAL_VALUES = { name: "", email: "", phone: "", reason: "", message: "", privacy: false, botcheck: "" };
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -23,7 +22,7 @@ function validate(values) {
   return errors;
 }
 
-function Contact({ contact, social }) {
+function Contact({ contact, social, footer, sent, onSent }) {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
@@ -80,8 +79,9 @@ function Contact({ contact, social }) {
       const result = await response.json();
 
       if (result.success) {
-        setStatus("success");
+        setStatus("idle");
         setValues(INITIAL_VALUES);
+        onSent(true);
       } else {
         setStatus("error");
       }
@@ -91,23 +91,21 @@ function Contact({ contact, social }) {
   };
 
   return (
-    <section id="contacto" className="contact">
-      <div className="contact-inner">
+    <section id="contacto" className="scene contact" data-scene="contacto" data-figures="contacto">
+      <h2 className="sr-only">{contact.title}</h2>
+      <div className="contact-word" data-dots></div>
+
+      <div className="contact-grid">
         <div className="contact-intro">
-          <p className="seccion-label">{contact.label}</p>
-          <h2 className="contact-title">{contact.title} <em>{contact.titleAccent}</em></h2>
           <p className="contact-text">{contact.text}</p>
-          <p className="contact-direct">
-            O escríbeme directamente a <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          </p>
-          <SocialLinks items={social} className="contact-social" />
+          <a href={`mailto:${contact.email}`} className="contact-email">{contact.email}</a>
+          <SocialLinks items={social} />
         </div>
 
-        {status === "success" ? (
+        {sent ? (
           <div className="contact-success" role="status">
-            <p className="contact-success-title">¡Mensaje enviado!</p>
-            <p>Gracias por escribirme. Te responderé muy pronto.</p>
-            <button type="button" className="btn btn--secundario" onClick={() => setStatus("idle")}>Enviar otro mensaje</button>
+            <p className="contact-text">Mensaje enviado. Te respondo muy pronto.</p>
+            <button type="button" className="button" onClick={() => onSent(false)}>Enviar otro mensaje</button>
           </div>
         ) : (
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
@@ -161,7 +159,7 @@ function Contact({ contact, social }) {
 
             <input type="text" name="botcheck" value={values.botcheck} onChange={handleChange} className="honeypot" tabIndex="-1" autoComplete="off" aria-hidden="true" />
 
-            <button type="submit" className="btn btn--primario contact-submit" disabled={status === "sending"}>
+            <button type="submit" className="button contact-submit" disabled={status === "sending"}>
               {status === "sending" ? "Enviando…" : "Enviar mensaje"}
             </button>
 
@@ -171,6 +169,12 @@ function Contact({ contact, social }) {
           </form>
         )}
       </div>
+
+      <footer className="footer">
+        <p>© {new Date().getFullYear()} Álvaro Rosillo</p>
+        <p><span className="only-mouse">20.000</span><span className="only-small">9.000</span> {footer}</p>
+        <a href="#inicio">Volver arriba</a>
+      </footer>
 
       <PrivacyPolicy privacy={contact.privacy} dialogRef={dialogRef} />
     </section>

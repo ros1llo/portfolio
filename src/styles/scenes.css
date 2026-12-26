@@ -1,0 +1,178 @@
+/* Una escena es más alta que la pantalla: mientras se recorre, .scene-view se queda fija */
+.scene { position: relative; color: var(--tinta); }
+.sin-puntos .scene { background: var(--fondo); }
+
+.scene-view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+}
+
+/* ===== INICIO ===== */
+.hero { height: 130svh; }
+
+.hero-portrait {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 94%;
+  aspect-ratio: 326 / 398;
+  transform: translateX(-38%);
+}
+
+.hero-side { position: absolute; left: var(--margen); top: 24svh; width: min(23rem, 27vw); }
+.hero-intro { margin-bottom: 1.5rem; font-size: 1.15em; line-height: 1.3; font-weight: 550; }
+.hero-hint { position: absolute; right: var(--margen); top: 24svh; width: 9rem; font-size: 1rem; line-height: 1.3; }
+
+/* ===== NOMBRE ELÁSTICO ===== */
+.stretch {
+  position: absolute;
+  inset: auto var(--margen) 0.02em;
+  font-size: 12.9vw;
+  font-weight: 850;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  display: flex;
+  justify-content: space-between;
+}
+
+.stretch-word span { font-stretch: 92%; }
+
+/* ===== SOBRE MÍ ===== */
+.about { padding-bottom: 20svh; }
+.about .scene-view { margin-bottom: -100svh; }
+.about-screen { position: absolute; inset: 0; }
+
+.about-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  max-width: 13em;
+  padding: 0 var(--margen);
+  font-size: clamp(2.7rem, 7.4vw, 8.5rem);
+  font-weight: 750;
+  font-stretch: 88%;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.about-body {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+  width: min(38rem, 100% - 2 * var(--margen));
+  margin-left: auto;
+  margin-right: var(--margen);
+  font-size: 1.15em;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  background: var(--fondo);
+}
+
+/* ===== PROYECTOS ===== */
+.project { height: 210svh; }
+
+.project .scene-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(60vw, 96svh);
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(1.5rem, 4vw, 4.5rem);
+  padding: 4.6rem var(--margen) clamp(1.5rem, 4.5svh, 3rem);
+}
+
+.project-name {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 1;
+  font-size: min(16.5vw, 31svh);
+  font-weight: 850;
+  font-stretch: 125%;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  margin-left: -0.05em;
+}
+
+.project-figure { grid-column: 2; align-self: end; display: block; aspect-ratio: 3 / 2; }
+.project-figure img { width: 100%; height: 100%; object-fit: cover; }
+.project-info { grid-column: 1; grid-row: 2; align-self: end; max-width: 24rem; }
+.project-kind { margin-bottom: 0.7rem; font-size: 1.3em; font-weight: 650; line-height: 1.15; }
+.project-facts { margin: 1.3rem 0 1.6rem; font-weight: 600; font-size: 0.94em; }
+.project-facts li { padding: 0.5rem 0; border-top: 2px solid; }
+
+/* ===== QUÉ HAGO ===== */
+.services { height: 420svh; }
+
+.services .scene-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4vw;
+  padding: 5rem var(--margen) 2rem;
+}
+
+.services-figure { grid-column: 2; grid-row: 1; justify-self: center; width: min(35vw, 72svh); aspect-ratio: 1; }
+.services-list { grid-column: 1; grid-row: 1; }
+
+.service button {
+  font-size: clamp(2.2rem, 5vw, 6.4rem);
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-align: left;
+  opacity: 0.5;
+  transition: font-stretch 0.6s var(--curva), opacity 0.4s ease;
+}
+
+.service button:hover { opacity: 0.8; }
+.service.is-active button { opacity: 1; font-stretch: 92%; }
+
+.service-text { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--curva); }
+.service-text p { overflow: hidden; max-width: 30rem; font-size: 1.1em; visibility: hidden; transition: visibility 0.6s; }
+.service.is-active .service-text { grid-template-rows: 1fr; }
+.service.is-active .service-text p { visibility: visible; padding: 0.4rem 0 1.2rem; }
+
+/* ===== MÓVIL ===== */
+@media (max-width: 799px) {
+  /* El segundo límite deja la cabeza siempre por debajo del texto y del botón */
+  .hero-portrait { height: auto; width: min(122%, (100svh - 14vw - 13.4rem) * 0.819); bottom: 14vw; transform: translateX(-50%); }
+  .hero-side { top: 4.8rem; width: auto; right: var(--margen); }
+  .hero-intro { font-size: 1.05rem; margin-bottom: 1rem; max-width: 19rem; }
+  .hero-hint { display: none; }
+  .stretch { display: block; font-size: 25.5vw; line-height: 0.82; bottom: 0.12em; }
+  .stretch-word { display: block; }
+
+  .about-title { font-size: clamp(2.6rem, 13vw, 4.6rem); }
+
+  .project .scene-view { display: flex; flex-direction: column; gap: 1.1rem; padding: 4.6rem var(--margen) 1.4rem; }
+  .project-name { font-size: 21vw; font-stretch: 84%; }
+  .project-info { margin-top: auto; max-width: none; align-self: stretch; font-size: 1rem; }
+  .project-facts { margin: 0.9rem 0 1.1rem; }
+  .project-facts li { padding: 0.35rem 0; }
+
+  .services .scene-view { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 1rem; padding: 5rem var(--margen) 2rem; }
+  .services-figure { width: min(76vw, 40svh); }
+  .service button { font-size: min(11vw, 3.4rem); min-height: 44px; }
+}
+
+/* Pantallas bajas (portátil pequeño, móvil tumbado): la escena crece con su contenido */
+@media (max-height: 560px) {
+  .hero-portrait { height: 94%; width: auto; bottom: 0; transform: translateX(-38%); }
+  .hero-side { top: 4.6rem; right: auto; width: min(19rem, 37vw); }
+  .hero-intro { font-size: 1rem; margin-bottom: 1rem; }
+  .hero-side .button { white-space: nowrap; }
+  .stretch { font-size: 12.9vw; }
+  .project, .services { height: auto; }
+  .project .scene-view, .services .scene-view { position: relative; height: auto; min-height: 100svh; }
+  .service .service-text { grid-template-rows: 1fr; }
+  .service .service-text p { visibility: visible; }
+}
+
+/* Sin WebGL: las fotos se ven directamente */
+.project-figure img { opacity: 0; }
+.sin-puntos .project-figure img { opacity: 1; }
+.sin-puntos .hero-portrait { background: center / contain no-repeat url("/retrato.webp"); }
+.sin-puntos .contact-word::before { content: "¿Hablamos?"; font-size: 17vw; font-weight: 900; line-height: 1; }
