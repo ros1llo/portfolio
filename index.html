@@ -18,18 +18,15 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <script>
-  (function () {
-    try {
-      var luces = localStorage.getItem("luces");
-      document.documentElement.dataset.theme = luces === "encendidas" ? "light" : "dark";
-    } catch (e) {
-      document.documentElement.dataset.theme = "dark";
-    }
-  })();
-</script>
-    <meta name="theme-color" content="#0b0b0c" />
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("luz") === "apagada" ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+    <meta name="theme-color" content="#ff5b35" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/retrato.webp" as="image" />
+    <link rel="preload" href="/mesa/inicio.webp" as="image" />
   </head>
   <body>
     <div id="root"></div>

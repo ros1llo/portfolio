@@ -1,10 +1,10 @@
 function ThemeToggle({ theme, onToggle }) {
-  const label = theme === "dark" ? "Encender las luces" : "Apagar las luces";
+  const label = theme === "dark" ? "Encender la luz" : "Apagar la luz";
 
   return (
     <button type="button" className="theme-toggle" onClick={onToggle} aria-label={label}>
       <span className="only-large">{label}</span>
-      <span className="only-small">Luces</span>
+      <span className="only-small">Luz</span>
     </button>
   );
 }

@@ -1,9 +1,8 @@
-.contact .scene-view { padding: 5.5rem var(--margen) 1.5rem; display: flex; flex-direction: column; }
-
-.contact-stage { width: min(100%, 66rem); aspect-ratio: 13 / 3; margin: 0 auto clamp(5rem, 14vw, 13rem); }
-
-.contact-grid::before { content: ""; position: absolute; z-index: -1; inset: -3rem calc(-1 * var(--margen)) 0; background: linear-gradient(transparent, var(--fondo) 6rem); opacity: 0.8; }
-.contact-grid { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 7vw, 8rem); }
+/* El formulario es una hoja encima de la mesa */
+.contact { position: relative; padding: clamp(5rem, 14svh, 9rem) var(--margen) 1.5rem; background: radial-gradient(120% 60% at 55% 0%, rgb(255 255 255 / 0.25), transparent 60%), #ff5b35; }
+.contact-title { font-size: clamp(3.4rem, 14.5vw, 15rem); font-weight: 780; font-stretch: 84%; line-height: 0.86; letter-spacing: -0.035em; color: #fff; margin-bottom: clamp(2.5rem, 8svh, 5rem); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2.5rem, 7vw, 8rem); align-items: start; }
+.contact-form, .contact-success { padding: clamp(1.5rem, 3.5vw, 3.5rem); background: #fffdf8; box-shadow: 6px 18px 22px rgb(90 18 0 / 0.22), 20px 60px 70px rgb(90 18 0 / 0.18); }
 
 .contact-text { font-size: 1.35em; font-weight: 550; line-height: 1.3; max-width: 25rem; margin-bottom: 1.8rem; }
 .contact-email { font-size: 1.15em; font-weight: 560; text-decoration: none; background-size: 100% 2px; padding: 0.3rem 0; }
@@ -100,7 +99,6 @@
 .footer a { text-decoration: none; background-size: 100% 2px; }
 
 @media (max-width: 799px) {
-  .contact-grid::before { content: ""; position: absolute; z-index: -1; inset: -3rem calc(-1 * var(--margen)) 0; background: linear-gradient(transparent, var(--fondo) 6rem); opacity: 0.8; }
-.contact-grid { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .field-row { grid-template-columns: minmax(0, 1fr); }
 }

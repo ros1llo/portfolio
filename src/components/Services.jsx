@@ -1,21 +1,17 @@
-function Services({ services, active, onSelect }) {
+function Services({ services }) {
   return (
-    <section id="que-hago" className="scene services" data-scene="servicios" data-parts={services.items.length}>
-      <div className="scene-view">
-        <h2 className="sr-only">{services.title}</h2>
-        <div className="stage services-stage" data-stage></div>
+    <section id="que-hago" className="services">
+      <h2 className="services-title">{services.title}</h2>
 
-        <ul className="services-list">
-          {services.items.map((item, index) => (
-            <li key={item.id} className={index === active ? "service is-active" : "service"}>
-              <h3>
-                <button type="button" onClick={() => onSelect(index)}>{item.title}</button>
-              </h3>
-              <div className="service-text"><p>{item.description}</p></div>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="services-list">
+        {services.items.map((item) => (
+          <li key={item.id} className="service">
+            <img src={item.image} alt="" width={item.width} height={item.height} loading="lazy" />
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

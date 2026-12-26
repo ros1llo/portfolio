@@ -36,11 +36,10 @@
   ],
   "hero": {
     "intro": "Desarrollador web en Valencia. Hago webs para negocios locales con mi agencia, Seggno.",
-    "status": "Disponible para prácticas",
-    "photo": "/retrato.webp"
+    "status": "Disponible para prácticas"
   },
   "about": {
-    "title": "Una web son puntos de luz. Mi trabajo es ponerlos en su sitio.",
+    "title": "Un negocio llega con las piezas sueltas. Yo las ordeno hasta que son una web.",
     "paragraphs": [
       "Estudio segundo de Desarrollo de Aplicaciones Web y en febrero de 2026 fundé Seggno. Llevo cada proyecto de principio a fin: la primera reunión, el diseño, el código y lo que venga después de publicar.",
       "Este año he dado el salto de HTML y CSS a React. El deporte me enseñó a ser disciplinado y a rendir bajo presión, y eso va en cada entrega."
@@ -51,6 +50,7 @@
     {
       "id": "monalisa",
       "name": "Monalisa",
+      "word": "Monalisa",
       "kind": "Restaurante italiano, Valencia",
       "description": "Cinco páginas con la carta, la galería y reservas online. También llevo su mantenimiento y sus redes.",
       "facts": [
@@ -61,7 +61,6 @@
       "url": "https://monalisa-bistrot.vercel.app/",
       "cta": "Visitar la web",
       "image": "/projects/monalisa.webp",
-      "side": "left",
       "screen": "/projects/monalisa-web.webp"
     },
     {
@@ -77,7 +76,6 @@
       "url": "https://bar-comodin.vercel.app/",
       "cta": "Visitar la web",
       "image": "/projects/comodin.webp",
-      "side": "right",
       "screen": "/projects/comodin-web.webp"
     },
     {
@@ -93,7 +91,6 @@
       "url": "https://www.seggno.com/",
       "cta": "Visitar seggno.com",
       "image": "/projects/seggno.webp",
-      "side": "left",
       "screen": "/projects/seggno-web.webp"
     }
   ],
@@ -103,22 +100,34 @@
       {
         "id": "frontend",
         "title": "Frontend",
-        "description": "Interfaces en React y JavaScript: rápidas, adaptadas a móvil y fáciles de mantener."
+        "description": "Interfaces en React y JavaScript: rápidas, adaptadas a móvil y fáciles de mantener.",
+        "image": "/mesa/hago-frontend.webp",
+        "width": 452,
+        "height": 420
       },
       {
         "id": "negocio",
         "title": "Webs para negocios",
-        "description": "De la idea a la web publicada: estructura, textos, formularios y puesta en marcha."
+        "description": "De la idea a la web publicada: estructura, textos, formularios y puesta en marcha.",
+        "image": "/mesa/hago-negocio.webp",
+        "width": 181,
+        "height": 196
       },
       {
         "id": "seo",
         "title": "SEO local",
-        "description": "Que te encuentren en tu barrio: ficha de Google, contenido local y una web técnicamente rápida."
+        "description": "Que te encuentren en tu barrio: ficha de Google, contenido local y una web técnicamente rápida.",
+        "image": "/mesa/hago-seo.webp",
+        "width": 122,
+        "height": 178
       },
       {
         "id": "diseno",
         "title": "Diseño de interfaces",
-        "description": "Maqueto y pruebo las ideas en Figma antes de escribir una línea de código."
+        "description": "Maqueto y pruebo las ideas en Figma antes de escribir una línea de código.",
+        "image": "/mesa/hago-diseno.webp",
+        "width": 393,
+        "height": 416
       }
     ]
   },
@@ -174,10 +183,10 @@
         },
         {
           "title": "Cookies",
-          "text": "Esta web no usa cookies de seguimiento ni de publicidad. Solo guarda en tu navegador si prefieres las luces encendidas o apagadas."
+          "text": "Esta web no usa cookies de seguimiento ni de publicidad. Solo guarda en tu navegador si prefieres la luz encendida o apagada."
         }
       ]
     }
   },
-  "footer": "Rodado en tiempo real con React y WebGL en Valencia."
+  "footer": "Hecho con React en Valencia."
 }

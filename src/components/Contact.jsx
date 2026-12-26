@@ -91,10 +91,8 @@ function Contact({ contact, social, footer, sent, onSent }) {
   };
 
   return (
-    <section id="contacto" className="scene contact" data-scene="contacto">
-      <div className="scene-view">
-      <h2 className="sr-only">{contact.title}</h2>
-      <div className="stage contact-stage" data-stage></div>
+    <section id="contacto" className="contact">
+      <h2 className="contact-title">{sent ? "¡Gracias!" : contact.title}</h2>
 
       <div className="contact-grid">
         <div className="contact-intro">
@@ -176,8 +174,6 @@ function Contact({ contact, social, footer, sent, onSent }) {
         <p>{footer}</p>
         <a href="#inicio">Volver arriba</a>
       </footer>
-
-      </div>
 
       <PrivacyPolicy privacy={contact.privacy} dialogRef={dialogRef} />
     </section>
