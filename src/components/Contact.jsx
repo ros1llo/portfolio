@@ -92,6 +92,7 @@ function Contact({ contact, social, footer, sent, onSent }) {
 
   return (
     <section id="contacto" className="scene contact" data-scene="contacto" data-figures="contacto">
+      <div className="scene-view">
       <h2 className="sr-only">{contact.title}</h2>
       <div className="contact-word" data-dots></div>
 
@@ -175,6 +176,8 @@ function Contact({ contact, social, footer, sent, onSent }) {
         <p><span className="only-mouse">20.000</span><span className="only-small">9.000</span> {footer}</p>
         <a href="#inicio">Volver arriba</a>
       </footer>
+
+      </div>
 
       <PrivacyPolicy privacy={contact.privacy} dialogRef={dialogRef} />
     </section>

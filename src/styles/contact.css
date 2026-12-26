@@ -1,4 +1,4 @@
-.contact { min-height: 100svh; padding: 5.5rem var(--margen) 1.5rem; display: flex; flex-direction: column; }
+.contact .scene-view { padding: 5.5rem var(--margen) 1.5rem; display: flex; flex-direction: column; }
 
 .contact-word { width: 100%; aspect-ratio: 1500 / 290; margin-bottom: clamp(2rem, 5vw, 4.5rem); }
 
@@ -59,6 +59,7 @@
 .privacy-summary { margin-top: 0.7rem; font-size: 0.875rem; line-height: 1.45; }
 
 .privacy-dialog {
+  pointer-events: auto;
   width: min(640px, calc(100% - 2rem));
   max-height: 80svh;
   margin: auto;

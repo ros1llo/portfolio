@@ -1,6 +1,19 @@
-/* Una escena es más alta que la pantalla: mientras se recorre, .scene-view se queda fija */
-.scene { position: relative; color: var(--tinta); }
-.sin-puntos .scene { background: var(--fondo); }
+/* Cada sección se monta sobre el final de la anterior. Las dos se quedan fijas durante --viaje,
+   y en ese tramo src/dots/engine.js hace entrar la cámara por un punto de la primera.
+   --estancia es lo que dura la sección quieta en pantalla */
+.scene {
+  --viaje: 125svh;
+  --estancia: 80svh;
+  position: relative;
+  height: calc(var(--estancia) + 2 * var(--viaje) + 100svh);
+  margin-top: calc(-100svh - var(--viaje));
+  color: var(--tinta);
+  pointer-events: none;
+}
+
+/* Los enlaces del menú llevan al final del viaje, no al principio */
+.scene, #proyectos { scroll-margin-top: -125svh; }
+#inicio { scroll-margin-top: 0; }
 
 .scene-view {
   position: sticky;
@@ -8,10 +21,13 @@
   height: 100vh;
   height: 100svh;
   overflow: clip;
+  pointer-events: auto;
 }
 
+.sin-puntos .scene-view { background: var(--fondo); }
+
 /* ===== INICIO ===== */
-.hero { height: 130svh; }
+.hero { --estancia: 35svh; height: calc(var(--estancia) + var(--viaje) + 100svh); margin-top: 0; }
 
 .hero-portrait {
   position: absolute;
@@ -23,6 +39,7 @@
 }
 
 .hero-side { position: absolute; left: var(--margen); top: 24svh; width: min(23rem, 27vw); }
+.hero-side .button { white-space: nowrap; }
 .hero-intro { margin-bottom: 1.5rem; font-size: 1.15em; line-height: 1.3; font-weight: 550; }
 .hero-hint { position: absolute; right: var(--margen); top: 24svh; width: 9rem; font-size: 1rem; line-height: 1.3; }
 
@@ -42,17 +59,13 @@
 .stretch-word span { font-stretch: 92%; }
 
 /* ===== SOBRE MÍ ===== */
-.about { padding-bottom: 20svh; }
-.about .scene-view { margin-bottom: -100svh; }
+.about { --estancia: 190svh; }
+.about .scene-view { display: grid; align-items: center; padding: 0 var(--margen); }
 .about-screen { position: absolute; inset: 0; }
+.about-title, .about-body { grid-area: 1 / 1; position: relative; transition: opacity 0.5s ease, transform 0.9s var(--curva); }
 
 .about-title {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 100svh;
   max-width: 13em;
-  padding: 0 var(--margen);
   font-size: clamp(2.7rem, 7.4vw, 8.5rem);
   font-weight: 750;
   font-stretch: 88%;
@@ -61,20 +74,21 @@
 }
 
 .about-body {
-  position: relative;
   display: grid;
-  gap: 1.4rem;
-  width: min(38rem, 100% - 2 * var(--margen));
-  margin-left: auto;
-  margin-right: var(--margen);
+  gap: 1.2rem;
+  justify-self: end;
+  width: min(38rem, 100%);
   font-size: 1.15em;
-  padding: clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 3rem);
   background: var(--fondo);
+  opacity: 0;
+  transform: translateY(18svh);
 }
 
-/* ===== PROYECTOS ===== */
-.project { height: 210svh; }
+.about.is-reading .about-title { opacity: 0; transform: translateY(-18svh); }
+.about.is-reading .about-body { opacity: 1; transform: none; }
 
+/* ===== PROYECTOS ===== */
 .project .scene-view {
   display: grid;
   grid-template-columns: minmax(0, 1fr) min(60vw, 96svh);
@@ -103,7 +117,7 @@
 .project-facts li { padding: 0.5rem 0; border-top: 2px solid; }
 
 /* ===== QUÉ HAGO ===== */
-.services { height: 420svh; }
+.services { --estancia: 280svh; }
 
 .services .scene-view {
   display: grid;
@@ -146,6 +160,7 @@
   .stretch-word { display: block; }
 
   .about-title { font-size: clamp(2.6rem, 13vw, 4.6rem); }
+  .about-body { font-size: 1rem; }
 
   .project .scene-view { display: flex; flex-direction: column; gap: 1.1rem; padding: 4.6rem var(--margen) 1.4rem; }
   .project-name { font-size: 21vw; font-stretch: 84%; }
@@ -158,21 +173,31 @@
   .service button { font-size: min(11vw, 3.4rem); min-height: 44px; }
 }
 
-/* Pantallas bajas (portátil pequeño, móvil tumbado): la escena crece con su contenido */
+/* Pantallas bajas (móvil tumbado): todo tiene que caber sin salirse de la escena */
 @media (max-height: 560px) {
   .hero-portrait { height: 94%; width: auto; bottom: 0; transform: translateX(-38%); }
   .hero-side { top: 4.6rem; right: auto; width: min(19rem, 37vw); }
   .hero-intro { font-size: 1rem; margin-bottom: 1rem; }
-  .hero-side .button { white-space: nowrap; }
   .stretch { font-size: 12.9vw; }
-  .project, .services { height: auto; }
-  .project .scene-view, .services .scene-view { position: relative; height: auto; min-height: 100svh; }
-  .service .service-text { grid-template-rows: 1fr; }
-  .service .service-text p { visibility: visible; }
+  .about-title { font-size: 13svh; }
+  .about-body { font-size: 0.95rem; width: min(44rem, 100%); padding: 1rem; gap: 0.7rem; }
+  .project .scene-view { display: grid; grid-template-columns: minmax(0, 1fr) min(48vw, 90svh); padding: 3.8rem var(--margen) 1rem; }
+  .project-name { font-size: 22svh; }
+  .project-info { font-size: 0.95rem; line-height: 1.35; }
+  .project-facts { display: none; }
+  .project-info .button { margin-top: 0.7rem; min-height: 44px; }
+  .services .scene-view { display: grid; padding: 3.8rem var(--margen) 1rem; }
+  .service button { font-size: 9svh; min-height: 0; }
+  .service-text p { font-size: 0.95rem; }
 }
 
 /* Sin WebGL: las fotos se ven directamente */
 .project-figure img { opacity: 0; }
 .sin-puntos .project-figure img { opacity: 1; }
 .sin-puntos .hero-portrait { background: center / contain no-repeat url("/retrato.webp"); }
-.sin-puntos .contact-word::before { content: "¿Hablamos?"; font-size: 17vw; font-weight: 900; line-height: 1; }
+.sin-puntos .contact-word::before { content: "¿Hablamos?"; font-size: 14vw; font-weight: 900; line-height: 1; }
+
+/* Contacto es más largo que la pantalla: el hueco final lo mantiene fijo durante el viaje */
+.contact { height: auto; }
+.contact::after { content: ""; display: block; height: var(--viaje); }
+.contact .scene-view { height: auto; min-height: 100svh; overflow: visible; }

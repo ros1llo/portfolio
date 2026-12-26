@@ -3,6 +3,7 @@
 //   dark      tamaño cuando la tinta es más oscura que el fondo (0 a 1)
 //   light     tamaño cuando la tinta es más clara que el fondo (0 a 1)
 //   color     rgba; con a = 0 el punto usa la tinta de la sección
+//   relief    solo en el retrato: hacia dónde mira la piel (nx, ny) y su profundidad
 // step es la distancia entre puntos, medida en anchos del hueco.
 
 const random = (seed) => {
@@ -57,22 +58,27 @@ function pack(points, limit, step) {
 
   const geometry = new Float32Array(limit * 4);
   const color = new Uint8Array(limit * 4);
+  const relief = sorted[0].relief ? new Float32Array(limit * 3) : null;
 
   for (let i = 0; i < limit; i++) {
     const index = Math.floor((i * sorted.length) / limit);
     const repeated = i > 0 && index === Math.floor(((i - 1) * sorted.length) / limit);
-    const { x, y, dark, light, rgba } = sorted[index];
+    const { x, y, dark, light, rgba, relief: skin } = sorted[index];
     geometry.set([x, y, repeated ? 0 : dark, repeated ? 0 : light], i * 4);
     if (rgba) color.set(rgba, i * 4);
+    if (skin) relief.set(skin, i * 3);
   }
 
-  return { geometry, color, step };
+  return { geometry, color, relief, step };
 }
 
-export async function portraitShape(src, limit) {
-  const image = await loadImage(src);
+// relieve.webp guarda el volumen de la cara: rojo y verde son la orientación de la piel
+// y azul la profundidad, de -0.36 a 0.14 anchos de foto
+export async function portraitShape(src, reliefSrc, limit) {
+  const [image, reliefImage] = await Promise.all([loadImage(src), loadImage(reliefSrc)]);
   const { width, height } = image;
   const data = readPixels((context) => context.drawImage(image, 0, 0), width, height);
+  const skin = readPixels((context) => context.drawImage(reliefImage, 0, 0, width, height), width, height);
   const at = (x, y) => (Math.floor(y) * width + Math.floor(x)) * 4;
   const step = fitStep(width, height, limit, (x, y) => data[at(x, y) + 3] > 90);
   const points = [];
@@ -90,6 +96,7 @@ export async function portraitShape(src, limit) {
       y: y / height,
       dark: (0.08 + 0.92 * (1 - luminance) ** 0.85) * Math.min(1, (1 - y / height) / 0.09) * sides,
       light: (0.1 + 0.9 * luminance ** 1.1) * fade * sides,
+      relief: [skin[index] / 127.5 - 1, skin[index + 1] / 127.5 - 1, (skin[index + 2] / 255) * 0.5 - 0.36],
     });
   });
 

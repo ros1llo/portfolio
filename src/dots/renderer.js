@@ -9,6 +9,8 @@ layout(location = 1) in vec4 aTo;
 layout(location = 2) in vec4 aFromColor;
 layout(location = 3) in vec4 aToColor;
 layout(location = 4) in vec2 aRandom;
+layout(location = 5) in vec3 aFromRelief; // solo retrato: orientación x, y de la piel y profundidad
+layout(location = 6) in vec3 aToRelief;
 
 uniform vec4 uFromRect, uToRect;          // hueco en pantalla: x, y, ancho, alto
 uniform vec2 uStep;                       // distancia entre puntos de A y de B
@@ -16,14 +18,35 @@ uniform vec2 uWave;                       // cuánto ondea cada figura
 uniform vec2 uFace;                       // 1 si la figura es el retrato
 uniform vec2 uAlpha;
 uniform float uMix, uLight, uTime, uIntro, uDpr;
-uniform vec2 uScreen, uLook;
+uniform vec2 uScreen;
 uniform vec3 uClick;                      // x, y, segundos desde el clic
-uniform vec3 uInk, uNextInk;             // tinta por encima y por debajo de uEdge
-uniform float uEdge;
+uniform vec3 uInk;
+uniform vec2 uFocus;                      // punto hacia el que viaja la cámara
+uniform float uBurst;                     // cuánto se separan en profundidad al atravesarlos
+uniform float uScatter;                   // cuánto les falta para colocarse al llegar
+uniform vec2 uTurn;                       // giro de la cabeza, en radianes
+uniform vec3 uLamp;                       // dirección de la luz sobre la cara
+uniform float uMaxSize;
 uniform sampler2D uFlow;
 
 out vec4 vColor;
 out float vSize;
+
+// Coloca un punto del retrato en 3D: gira la cabeza (los hombros, menos) y la ilumina
+vec2 pose(vec4 dot2, vec3 relief, vec4 rect, inout float size) {
+  vec2 center = vec2(0.49, 0.56);
+  float follow = mix(1.0, 0.3, smoothstep(0.62, 0.82, dot2.y));
+  vec2 turn = uTurn * follow;
+  mat3 yaw = mat3(cos(turn.x), 0.0, -sin(turn.x), 0.0, 1.0, 0.0, sin(turn.x), 0.0, cos(turn.x));
+  mat3 pitch = mat3(1.0, 0.0, 0.0, 0.0, cos(turn.y), -sin(turn.y), 0.0, sin(turn.y), cos(turn.y));
+  mat3 rotation = pitch * yaw;
+
+  vec3 place = rotation * vec3((dot2.xy - center) * rect.zw, (relief.z + 0.12) * rect.z);
+  vec3 normal = rotation * vec3(relief.xy, sqrt(max(0.0, 1.0 - dot(relief.xy, relief.xy))));
+  float lit = max(0.0, dot(normal, uLamp));
+  size = min(1.12, size * mix(1.42 - 0.6 * lit, 0.3 + 0.95 * lit, uLight)) * smoothstep(0.0, 0.25, normal.z);
+  return rect.xy + center * rect.zw + place.xy * (2.6 * rect.z) / (2.6 * rect.z - place.z);
+}
 
 float ease(float t) { return t * t * (3.0 - 2.0 * t); }
 
@@ -35,18 +58,14 @@ void main() {
   vec2 from = uFromRect.xy + aFrom.xy * uFromRect.zw;
   vec2 to = uToRect.xy + aTo.xy * uToRect.zw;
 
-  // El retrato gira un poco hacia el ratón: el centro de la cara se mueve más que el borde
-  vec2 fromFace = (aFrom.xy - vec2(0.5, 0.45)) * vec2(2.2, 2.0);
-  vec2 toFace = (aTo.xy - vec2(0.5, 0.45)) * vec2(2.2, 2.0);
-  from += uLook * uFace.x * exp(-dot(fromFace, fromFace)) * uFromRect.z * 0.035;
-  to += uLook * uFace.y * exp(-dot(toFace, toFace)) * uToRect.z * 0.035;
+
+  float fromSize = mix(aFrom.z, aFrom.w, uLight);
+  float toSize = mix(aTo.z, aTo.w, uLight);
+  if (uFace.x > 0.5) from = pose(aFrom, aFromRelief, uFromRect, fromSize);
+  if (uFace.y > 0.5) to = pose(aTo, aToRelief, uToRect, toSize);
 
   vec2 p = mix(from, to, m);
-  float size = mix(
-    mix(aFrom.z, aFrom.w, uLight) * uStep.x * uFromRect.z,
-    mix(aTo.z, aTo.w, uLight) * uStep.y * uToRect.z,
-    m
-  );
+  float size = mix(fromSize * uStep.x * uFromRect.z, toSize * uStep.y * uToRect.z, m);
 
   // A mitad de viaje se dispersan en remolino
   float trip = sin(m * 3.14159);
@@ -59,6 +78,11 @@ void main() {
   float height = sin(p.x * 0.006 + uTime * 0.9) + sin(p.y * 0.009 - uTime * 0.7) + sin((p.x + p.y) * 0.004 + uTime * 0.5);
   p.y += wave * height * 9.0;
   size *= 1.0 + wave * height * 0.42;
+
+  // Viaje hacia dentro: unos puntos pasan más cerca de la cámara que otros
+  p = uFocus + (p - uFocus) * (1.0 + uBurst * aRandom.y);
+  float fly = aRandom.y * 6.283 + aRandom.x * 40.0;
+  p += vec2(cos(fly), sin(fly)) * uScatter * (0.2 + aRandom.y) * uFromRect.z;
 
   // Entrada: todos empiezan en una cuadrícula igual, como una pantalla sin nada
   float i = ease(clamp(uIntro * 1.6 - aRandom.x * 0.6, 0.0, 1.0));
@@ -77,12 +101,11 @@ void main() {
 
   p += 0.5 * vec2(sin(uTime + aRandom.x * 40.0), cos(uTime * 1.2 + aRandom.y * 40.0));
 
-  vec3 ink = p.y < uEdge ? uInk : uNextInk;
-  vec4 fromColor = vec4(mix(ink, aFromColor.rgb, aFromColor.a), uAlpha.x);
-  vec4 toColor = vec4(mix(ink, aToColor.rgb, aToColor.a), uAlpha.y);
+  vec4 fromColor = vec4(mix(uInk, aFromColor.rgb, aFromColor.a), uAlpha.x);
+  vec4 toColor = vec4(mix(uInk, aToColor.rgb, aToColor.a), uAlpha.y);
   vColor = mix(fromColor, toColor, m);
 
-  vSize = size * uDpr;
+  vSize = min(size * uDpr, uMaxSize);
   gl_PointSize = vSize + 1.5;
   gl_Position = vSize < 0.4
     ? vec4(2.0, 2.0, 0.0, 1.0)
@@ -101,7 +124,7 @@ void main() {
   color = vec4(vColor.rgb * alpha, alpha);
 }`;
 
-// Fondo: el color de una sección se convierte en el de la siguiente con una trama de puntos
+// Fondo: un círculo del color de la sección siguiente que crece desde el punto elegido
 const BACKGROUND_VERTEX = `#version 300 es
 void main() {
   vec2 corner = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
@@ -110,23 +133,15 @@ void main() {
 
 const BACKGROUND_FRAGMENT = `#version 300 es
 precision highp float;
-uniform vec3 uTop, uBottom;
-uniform float uEdge, uHeight, uDpr;
+uniform vec3 uColor;
+uniform vec3 uCircle;                     // x, y, radio
+uniform float uHeight, uDpr;
 out vec4 color;
-
-const float CELL = 22.0;
-
-float dotAt(vec2 p, vec2 offset) {
-  vec2 center = (floor(p / CELL - offset) + 0.5 + offset) * CELL;
-  float grow = smoothstep(-150.0, 90.0, center.y - uEdge);
-  float radius = grow * CELL * 0.75;
-  return clamp((radius - length(p - center)) * uDpr + 0.5, 0.0, 1.0) * step(0.001, grow);
-}
 
 void main() {
   vec2 p = vec2(gl_FragCoord.x, uHeight * uDpr - gl_FragCoord.y) / uDpr;
-  float cover = max(dotAt(p, vec2(0.0)), dotAt(p, vec2(0.5)));
-  color = vec4(mix(uTop, uBottom, cover), 1.0);
+  float alpha = clamp((uCircle.z - length(p - uCircle.xy)) * uDpr + 0.5, 0.0, 1.0);
+  color = vec4(uColor * alpha, alpha);
 }`;
 
 const FLOW_WIDTH = 48;
@@ -175,6 +190,8 @@ export function createRenderer(canvas, count) {
   // La primera cifra decide el orden de salida: mezcla posición (izquierda a derecha) y azar
   for (let i = 0; i < count; i++) random[i * 2] = 0.65 * (i / count) + 0.35 * random[i * 2];
   bind(4, upload(random), 2, gl.FLOAT, false);
+  const flat = upload(new Float32Array(count * 3)); // figuras sin relieve
+  const maxSize = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] - 2;
 
   // Rejilla de empujes del ratón. Se desvanece sola, por eso los puntos vuelven a su sitio
   const flow = new Float32Array(FLOW_WIDTH * FLOW_HEIGHT * 2);
@@ -193,8 +210,8 @@ export function createRenderer(canvas, count) {
   let dpr = 1;
 
   return {
-    addShape({ geometry, color, step }) {
-      return { geometry: upload(geometry), color: upload(color), step };
+    addShape({ geometry, color, relief, step }) {
+      return { geometry: upload(geometry), color: upload(color), relief: relief ? upload(relief) : flat, step };
     },
 
     resize() {
@@ -221,21 +238,23 @@ export function createRenderer(canvas, count) {
       }
     },
 
-    drawBackground({ top, bottom, edge }) {
+    // Una vez por fotograma: los empujes del ratón pierden fuerza
+    relax(delta) {
+      const fade = Math.exp(-delta * 2.2);
+      for (let i = 0; i < flow.length; i++) flow[i] *= fade;
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, FLOW_WIDTH, FLOW_HEIGHT, gl.RG, gl.FLOAT, flow);
+    },
+
+    fill(color, [x, y, radius]) {
       gl.useProgram(background.program);
-      gl.uniform3f(background.uniform("uTop"), ...toUnit(top));
-      gl.uniform3f(background.uniform("uBottom"), ...toUnit(bottom));
-      gl.uniform1f(background.uniform("uEdge"), edge);
+      gl.uniform3f(background.uniform("uColor"), ...toUnit(color));
+      gl.uniform3f(background.uniform("uCircle"), x, y, radius);
       gl.uniform1f(background.uniform("uHeight"), height);
       gl.uniform1f(background.uniform("uDpr"), dpr);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
 
-    draw(frame, delta) {
-      const fade = Math.exp(-delta * 2.2);
-      for (let i = 0; i < flow.length; i++) flow[i] *= fade;
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, FLOW_WIDTH, FLOW_HEIGHT, gl.RG, gl.FLOAT, flow);
-
+    draw(frame) {
       gl.useProgram(program);
 
       const { from, to } = frame;
@@ -243,6 +262,9 @@ export function createRenderer(canvas, count) {
       bind(1, to.shape.geometry, 4, gl.FLOAT, false);
       bind(2, from.shape.color, 4, gl.UNSIGNED_BYTE, true);
       bind(3, to.shape.color, 4, gl.UNSIGNED_BYTE, true);
+
+      bind(5, from.shape.relief, 3, gl.FLOAT, false);
+      bind(6, to.shape.relief, 3, gl.FLOAT, false);
 
       gl.uniform4f(uniform("uFromRect"), ...from.rect);
       gl.uniform4f(uniform("uToRect"), ...to.rect);
@@ -256,11 +278,14 @@ export function createRenderer(canvas, count) {
       gl.uniform1f(uniform("uIntro"), frame.intro);
       gl.uniform1f(uniform("uDpr"), dpr);
       gl.uniform2f(uniform("uScreen"), width, height);
-      gl.uniform2f(uniform("uLook"), ...frame.look);
+      gl.uniform2f(uniform("uTurn"), ...frame.turn);
+      gl.uniform3f(uniform("uLamp"), ...frame.lamp);
+      gl.uniform2f(uniform("uFocus"), ...frame.focus);
+      gl.uniform1f(uniform("uBurst"), frame.burst);
+      gl.uniform1f(uniform("uScatter"), frame.scatter);
+      gl.uniform1f(uniform("uMaxSize"), maxSize);
       gl.uniform3f(uniform("uClick"), ...frame.click);
       gl.uniform3f(uniform("uInk"), ...toUnit(frame.ink));
-      gl.uniform3f(uniform("uNextInk"), ...toUnit(frame.nextInk));
-      gl.uniform1f(uniform("uEdge"), frame.edge);
       gl.drawArrays(gl.POINTS, 0, count);
     },
 

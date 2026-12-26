@@ -36,7 +36,7 @@ function App() {
 
       <main>
         <Hero name={data.name} hero={data.hero} />
-        <About about={data.about} />
+        <About about={data.about} reading={step.scene === "pantalla" && step.index === 1} />
 
         <div id="proyectos">
           {data.projects.map((project) => (
