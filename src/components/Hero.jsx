@@ -1,39 +1,34 @@
-import SocialLinks from "./SocialLinks";
-import "./Hero.css";
+import useDesk from "../hooks/useDesk";
 
-function Hero({ hero, social }) {
+// El escritorio de Álvaro: la cámara sube hasta verlo desde arriba y entonces cuenta quién es
+function Hero({ name, hero, about }) {
+  const { sectionRef, canvasRef, frameRef, screenRef, stage } = useDesk();
+
   return (
-    <section id="hero" className="hero">
-      <div className="hero-text">
-        <p className="hero-eyebrow">
-          <span className="hero-dot" aria-hidden="true"></span>
-          {hero.eyebrow}
-        </p>
+    <section ref={sectionRef} id="inicio" className="table table-inicio" data-stage={stage}>
+      <div className="table-view">
+        <canvas ref={canvasRef} className="table-canvas" aria-hidden="true"></canvas>
 
-        <h1 className="hero-name">
-          {hero.firstName}
-          <br />
-          <em>{hero.lastName}</em>
-        </h1>
-
-        <ul className="hero-disciplines">
-          {hero.disciplines.map((discipline) => (
-            <li key={discipline}>{discipline}</li>
-          ))}
-        </ul>
-
-        <p className="hero-tagline">{hero.tagline}</p>
-
-        <div className="hero-ctas">
-          <a href="#proyectos" className="btn btn--primario">Ver proyectos</a>
-          <a href="#contacto" className="btn btn--secundario">Hablemos →</a>
+        {/* Lo que se ve en el monitor */}
+        <div ref={screenRef} className="hero-screen">
+          <h1 className="hero-name">
+            {name.map((word) => <span key={word}>{word} </span>)}
+          </h1>
+          <p className="hero-intro">{hero.intro}</p>
+          <a href="#contacto" className="button">{hero.status}</a>
         </div>
 
-        <SocialLinks items={social} className="hero-social" />
-      </div>
+        <div ref={frameRef} className="about-frame">
+          <img src="/mesa/alvaro.webp" alt="Álvaro Rosillo" width="366" height="470" loading="lazy" />
+        </div>
 
-      <div className="hero-media">
-        <img src={hero.photo} alt={hero.photoAlt} fetchPriority="high" />
+        <div className="table-text about">
+          <h2 className="about-title">{about.title}</h2>
+          {about.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <p>Trabajo con {about.tech}.</p>
+        </div>
       </div>
     </section>
   );
